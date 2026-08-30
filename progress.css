@@ -1,0 +1,156 @@
+/* ===== STUDENT PROGRESS DASHBOARD CSS ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0f1e;--bg2:#0f172a;--bg3:#1e293b;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);
+  --text:#e2e8f0;--sub:#94a3b8;--muted:#64748b;
+  --ind:#6366f1;--ind2:#8b5cf6;
+  --green:#10b981;--red:#ef4444;--yellow:#f59e0b;--cyan:#06b6d4;
+  --radius:12px;--radius-lg:18px;
+  --shadow:0 4px 24px rgba(0,0,0,0.4);
+  --font:'Inter',system-ui,sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;overflow-x:hidden;}
+
+/* NAV */
+.prog-nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,15,30,0.85);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.prog-nav-inner{
+  max-width:1100px;margin:0 auto;padding:0 24px;
+  height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.back-btn{
+  display:flex;align-items:center;gap:8px;
+  color:var(--sub);text-decoration:none;font-size:13px;font-weight:500;
+  transition:color .2s;
+}
+.back-btn:hover{color:var(--text);}
+.pnav-brand{display:flex;align-items:center;gap:10px;}
+.pnav-brand .brand-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,var(--ind),var(--ind2));
+  display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;
+}
+.pnav-brand .brand-name{font-size:14px;font-weight:700;color:var(--text);}
+.pnav-actions{display:flex;gap:10px;}
+.btn-sm{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;
+  cursor:pointer;border:1px solid var(--border2);background:var(--bg3);color:var(--text);
+  text-decoration:none;transition:all .2s;
+}
+.btn-sm:hover{border-color:var(--ind);color:var(--ind);}
+
+/* HERO HEADER */
+.prog-hero{
+  background:linear-gradient(135deg,rgba(99,102,241,0.12) 0%,rgba(16,185,129,0.08) 100%);
+  border-bottom:1px solid var(--border);
+  padding:36px 24px 28px;
+}
+.prog-hero-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+}
+.prog-hero-info h1{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.5px;margin-bottom:6px;}
+.prog-hero-info h1 span{background:linear-gradient(135deg,var(--ind),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.prog-hero-info p{color:var(--sub);font-size:14px;}
+
+/* OVERVIEW STAT CARDS */
+.stat-cards-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:16px;max-width:1100px;margin:32px auto 0;padding:0 24px;
+}
+.stat-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;
+  display:flex;align-items:center;gap:16px;
+}
+.sc-icon{
+  width:44px;height:44px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.sc-val{font-size:22px;font-weight:800;line-height:1.1;}
+.sc-lbl{font-size:12px;color:var(--sub);margin-top:2px;}
+
+/* DASHBOARD MAIN GRID */
+.dash-container{max-width:1100px;margin:32px auto 60px;padding:0 24px;}
+.dash-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px;}
+
+.dash-panel{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:24px;
+  box-shadow:var(--shadow);margin-bottom:24px;
+}
+.panel-title{
+  font-size:16px;font-weight:700;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.panel-title i{color:var(--ind);}
+
+/* ROADMAP LIST */
+.roadmap-list{display:flex;flex-direction:column;gap:12px;}
+.rm-item{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  text-decoration:none;color:var(--text);transition:all .2s;
+}
+.rm-item:hover{border-color:var(--ind);transform:translateX(4px);}
+.rm-left{display:flex;align-items:center;gap:14px;}
+.rm-day-badge{
+  width:36px;height:36px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:#fff;flex-shrink:0;
+}
+.rm-topic{font-size:14px;font-weight:600;margin-bottom:2px;}
+.rm-meta{font-size:11px;color:var(--sub);}
+.rm-status{
+  font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;
+  display:flex;align-items:center;gap:4px;
+}
+.st-complete{background:rgba(16,185,129,0.12);color:var(--green);border:1px solid rgba(16,185,129,0.3);}
+.st-current{background:rgba(99,102,241,0.15);color:var(--ind);border:1px solid rgba(99,102,241,0.3);}
+.st-upcoming{background:rgba(148,163,184,0.08);color:var(--muted);border:1px solid var(--border);}
+
+/* SKILL BARS */
+.skill-bars-list{display:flex;flex-direction:column;gap:16px;}
+.sb-item-wrap{display:flex;flex-direction:column;gap:6px;}
+.sb-header{display:flex;justify-content:space-between;font-size:13px;font-weight:600;}
+.sb-track{height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;}
+.sb-fill{height:100%;border-radius:4px;transition:width 1s ease;}
+
+/* PO BADGES GRID */
+.po-badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}
+.po-badge-card{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;padding:12px;text-align:center;
+  transition:all .2s;
+}
+.po-badge-card.unlocked{border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.06);}
+.po-badge-card .po-icon{
+  width:32px;height:32px;border-radius:50%;margin:0 auto 8px;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.po-badge-card.unlocked .po-icon{background:rgba(16,185,129,0.15);color:var(--green);}
+.po-badge-card.locked .po-icon{background:rgba(255,255,255,0.05);color:var(--muted);}
+.po-badge-card .po-name{font-size:12px;font-weight:700;margin-bottom:2px;}
+.po-badge-card .po-desc{font-size:10px;color:var(--sub);}
+
+/* READINESS GAUGE */
+.readiness-box{
+  text-align:center;padding:16px 0;
+}
+.readiness-val{font-size:48px;font-weight:900;color:var(--green);line-height:1;}
+.readiness-lbl{font-size:13px;color:var(--sub);margin-top:4px;}
+
+@media(max-width:850px){
+  .dash-grid{grid-template-columns:1fr;}
+  .stat-cards-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:500px){
+  .stat-cards-grid{grid-template-columns:1fr;}
+}

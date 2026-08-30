@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platform Architecture &amp; Tech Stack — Sharda University LMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="tech-stack.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="tech-nav">
+  <div class="tech-nav-inner">
+    <a href="index.html#tech" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Portal</a>
+    <div class="tnav-brand">
+      <div class="brand-icon"><i class="fas fa-cubes"></i></div>
+      <div>
+        <span class="brand-name">SHARDA UNIVERSITY LMS</span>
+        <span class="brand-sub">Production Platform Architecture</span>
+      </div>
+    </div>
+    <a href="quiz.html" class="back-btn" style="border-color:rgba(245,158,11,0.3);color:#f59e0b">
+      <i class="fas fa-list-check"></i> Assessment Engine
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="tech-hero">
+  <div class="tech-hero-inner">
+    <div class="tech-badge"><i class="fas fa-layer-group"></i> Enterprise Cloud &amp; AI Infrastructure</div>
+    <h1 class="tech-title">Production-Grade <br /><span>Platform Architecture</span></h1>
+    <p class="tech-desc">
+      Architected for high concurrency, Docker-isolated in-browser coding, real-time WebSocket state distribution, 
+      and high-dimensional pgvector RAG capabilities.
+    </p>
+
+    <div class="tech-metrics">
+      <div class="metric-pill">
+        <div class="metric-val" style="color:var(--green)">&lt; 1s</div>
+        <div class="metric-lbl">Broadcast Latency</div>
+      </div>
+      <div class="metric-pill">
+        <div class="metric-val" style="color:var(--cyan)">100+</div>
+        <div class="metric-lbl">Concurrent Sandbox Sessions</div>
+      </div>
+      <div class="metric-pill">
+        <div class="metric-val" style="color:var(--ind)">1536-dim</div>
+        <div class="metric-lbl">pgvector Embeddings</div>
+      </div>
+      <div class="metric-pill">
+        <div class="metric-val" style="color:var(--yellow)">99.9%</div>
+        <div class="metric-lbl">Uptime Target</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK TABS -->
+<div class="stack-tabs-container">
+  <div class="stack-tabs-inner">
+    <a href="#frontend" class="stack-tab active"><i class="fab fa-react" style="color:#6366f1"></i> Frontend Layer</a>
+    <a href="#backend" class="stack-tab"><i class="fas fa-server" style="color:#10b981"></i> Backend Engine</a>
+    <a href="#realtime" class="stack-tab"><i class="fas fa-bolt" style="color:#06b6d4"></i> Real-Time Streaming</a>
+    <a href="#sandbox" class="stack-tab"><i class="fas fa-terminal" style="color:#8b5cf6"></i> Code Sandbox Runner</a>
+    <a href="#database" class="stack-tab"><i class="fas fa-database" style="color:#f59e0b"></i> Database &amp; Vector Store</a>
+    <a href="#ai" class="stack-tab"><i class="fas fa-brain" style="color:#ec4899"></i> AI / GenAI Foundation</a>
+  </div>
+</div>
+
+<!-- MAIN ARCHITECTURE CONTENT -->
+<main class="tech-container">
+
+  <!-- 1. FRONTEND LAYER -->
+  <section class="tech-section" id="frontend" style="--sec-accent:linear-gradient(90deg,#6366f1,#8b5cf6)">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <div class="sec-icon" style="color:#6366f1"><i class="fab fa-react"></i></div>
+        <div class="sec-title-wrap">
+          <h2>01. Frontend Architecture &amp; User Interface</h2>
+          <p>Component-driven, responsive UI built with Next.js, React, TypeScript, and modern Glassmorphism aesthetics.</p>
+        </div>
+      </div>
+      <div class="sec-pills">
+        <span class="tech-tag">React 18</span>
+        <span class="tech-tag">Next.js 14</span>
+        <span class="tech-tag">TypeScript</span>
+        <span class="tech-tag">Tailwind CSS</span>
+        <span class="tech-tag">Chart.js / Recharts</span>
+      </div>
+    </div>
+
+    <div class="sec-grid">
+      <div class="arch-card">
+        <h4><i class="fas fa-sitemap"></i> UI Component Topology</h4>
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-content">
+            <h5>Atomic Design Hierarchy</h5>
+            <p>Reusable primitives (badges, pills, progress bars, drawers) structured around design tokens with strict type safety.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-content">
+            <h5>Reactive State &amp; Charting Pipeline</h5>
+            <p>Canvas-accelerated Chart.js and D3 visualizers for live attendance donuts, radar skill matrices, and learning gain trackers.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-content">
+            <h5>Micro-Animations &amp; WCAG AA Compliance</h5>
+            <p>Hardware-accelerated CSS keyframes, high-contrast text ratios, and keyboard accessible topic drawer interfaces.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-box">
+        <div class="code-box-header">
+          <span class="code-box-title"><i class="fas fa-file-code"></i> components/SkillRadar.tsx</span>
+          <button class="code-box-copy">Copy</button>
+        </div>
+        <pre><code><span class="kw">import</span> { Radar } <span class="kw">from</span> <span class="str">'react-chartjs-2'</span>;
+<span class="kw">import</span> type { SkillMatrix } <span class="kw">from</span> <span class="str">'@/types/analytics'</span>;
+
+<span class="kw">export const</span> <span class="fn">SkillRadarChart</span> = ({ <span class="num">scores</span> }: { <span class="num">scores</span>: SkillMatrix }) =&gt; {
+  <span class="kw">const</span> data = {
+    labels: [<span class="str">'Python'</span>, <span class="str">'SQL'</span>, <span class="str">'ML'</span>, <span class="str">'NLP'</span>, <span class="str">'GenAI'</span>, <span class="str">'Capstone'</span>],
+    datasets: [{
+      label: <span class="str">'Candidate Competency'</span>,
+      data: scores.map(s =&gt; s.rating),
+      backgroundColor: <span class="str">'rgba(99, 102, 241, 0.2)'</span>,
+      borderColor: <span class="str">'#6366f1'</span>,
+      borderWidth: <span class="num">2</span>
+    }]
+  };
+  <span class="kw">return</span> &lt;<span class="fn">Radar</span> data={data} options={{ scales: { r: { min: <span class="num">0</span>, max: <span class="num">4</span> } } }} /&gt;;
+};</code></pre>
+      </div>
+    </div>
+
+    <div class="feature-list">
+      <div class="feat-item"><i class="fas fa-check-circle"></i><div><strong>Zero-Layout-Shift Design</strong><span>Strict responsive fluid grids preventing layout jumping during live broadcasts.</span></div></div>
+      <div class="feat-item"><i class="fas fa-check-circle"></i><div><strong>Dark Glassmorphism Theme</strong><span>Optimized for long coding sessions with reduced eye fatigue and modern gradients.</span></div></div>
+      <div class="feat-item"><i class="fas fa-check-circle"></i><div><strong>Client-Side Persistence</strong><span>Local caching of quiz attempts, draft code, and custom admission passes.</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2. BACKEND LAYER -->
+  <section class="tech-section" id="backend" style="--sec-accent:linear-gradient(90deg,#10b981,#059669)">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <div class="sec-icon" style="color:#10b981"><i class="fas fa-server"></i></div>
+        <div class="sec-title-wrap">
+          <h2>02. Backend API Engine &amp; Async Workers</h2>
+          <p>High-performance asynchronous backend written in FastAPI (Python 3.11) with Pydantic v2 data validation.</p>
+        </div>
+      </div>
+      <div class="sec-pills">
+        <span class="tech-tag">FastAPI</span>
+        <span class="tech-tag">Python 3.11</span>
+        <span class="tech-tag">ASGI / Uvicorn</span>
+        <span class="tech-tag">Pydantic v2</span>
+        <span class="tech-tag">Celery Async</span>
+      </div>
+    </div>
+
+    <div class="sec-grid">
+      <div class="arch-card">
+        <h4><i class="fas fa-network-wired"></i> Endpoint &amp; Middleware Flow</h4>
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-content">
+            <h5>Role-Based Access Control (RBAC)</h5>
+            <p>JWT-secured authorization verifying Student, Trainer, Super Admin, and Placement Officer scopes.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-content">
+            <h5>Async Task Offloading</h5>
+            <p>Heavy evaluation pipelines and automated GitHub repo grading dispatched to Celery background workers.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-content">
+            <h5>OpenAPI 3.1 Documentation</h5>
+            <p>Auto-generated Swagger/Redoc endpoints enabling clean API integration with university SSO.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-box">
+        <div class="code-box-header">
+          <span class="code-box-title"><i class="fas fa-file-code"></i> app/routers/sessions.py</span>
+          <button class="code-box-copy">Copy</button>
+        </div>
+        <pre><code><span class="kw">from</span> fastapi <span class="kw">import</span> APIRouter, Depends, Security
+<span class="kw">from</span> app.auth <span class="kw">import</span> get_current_trainer
+<span class="kw">from</span> app.schemas <span class="kw">import</span> SessionBroadcastEvent
+
+router = APIRouter(prefix=<span class="str">"/api/v1/sessions"</span>, tags=[<span class="str">"sessions"</span>])
+
+<span class="kw">@router.post</span>(<span class="str">"/broadcast"</span>)
+<span class="kw">async def</span> <span class="fn">broadcast_session_block</span>(
+    event: SessionBroadcastEvent,
+    trainer = Security(get_current_trainer)
+):
+    <span class="cm"># Broadcast block state to Redis PubSub in &lt;10ms</span>
+    <span class="kw">await</span> redis_client.publish(
+        channel=<span class="str">f"session:{event.day_id}:live"</span>,
+        message=event.model_dump_json()
+    )
+    <span class="kw">return</span> {<span class="str">"status"</span>: <span class="str">"broadcast_dispatched"</span>, <span class="str">"day"</span>: event.day_id}</code></pre>
+      </div>
+    </div>
+
+    <!-- Live Test Widget -->
+    <div class="live-demo-box">
+      <div class="live-demo-head">
+        <h4><i class="fas fa-vial" style="color:#10b981"></i> Interactive Endpoint Simulator: Session Broadcast API</h4>
+        <button class="btn-run-code" onclick="testFastApiEndpoint()"><i class="fas fa-play"></i> Send POST /broadcast</button>
+      </div>
+      <div class="console-output" id="fastapiOutput">Click "Send POST /broadcast" to test response time & payload.</div>
+    </div>
+  </section>
+
+  <!-- 3. REAL-TIME LAYER -->
+  <section class="tech-section" id="realtime" style="--sec-accent:linear-gradient(90deg,#06b6d4,#0891b2)">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <div class="sec-icon" style="color:#06b6d4"><i class="fas fa-bolt"></i></div>
+        <div class="sec-title-wrap">
+          <h2>03. Real-Time Streaming &amp; WebSocket Layer</h2>
+          <p>Sub-second telemetry broadcast synchronizing live coding, block timer rails, and leaderboards across 100+ students.</p>
+        </div>
+      </div>
+      <div class="sec-pills">
+        <span class="tech-tag">Socket.IO</span>
+        <span class="tech-tag">Redis Pub/Sub</span>
+        <span class="tech-tag">WebSockets</span>
+        <span class="tech-tag">Ephemeral Channels</span>
+      </div>
+    </div>
+
+    <div class="sec-grid">
+      <div class="arch-card">
+        <h4><i class="fas fa-broadcast-tower"></i> Live Classroom Telemetry Architecture</h4>
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-content">
+            <h5>Trainer Broadcast Channel</h5>
+            <p>Trainer code cursor updates and block progression publish single payload to Redis cluster.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-content">
+            <h5>WebSocket Multiplexing</h5>
+            <p>Socket.IO fan-out pushes state updates to student browser instances simultaneously in &lt;45ms.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-content">
+            <h5>Heartbeat &amp; Auto-Reconnection</h5>
+            <p>Exponential backoff reconnection logic preserving student lab code even during campus network flickers.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-box">
+        <div class="code-box-header">
+          <span class="code-box-title"><i class="fas fa-file-code"></i> server/sockets.ts</span>
+          <button class="code-box-copy">Copy</button>
+        </div>
+        <pre><code><span class="kw">import</span> { Server } <span class="kw">from</span> <span class="str">'socket.io'</span>;
+<span class="kw">import</span> { createClient } <span class="kw">from</span> <span class="str">'redis'</span>;
+
+<span class="kw">const</span> pubClient = createClient({ url: process.env.REDIS_URL });
+<span class="kw">const</span> subClient = pubClient.duplicate();
+
+io.on(<span class="str">'connection'</span>, (socket) =&gt; {
+  socket.on(<span class="str">'join_cohort'</span>, (cohortId) =&gt; {
+    socket.join(<span class="str">`cohort_${cohortId}`</span>);
+    io.to(<span class="str">`cohort_${cohortId}`</span>).emit(<span class="str">'attendance_sync'</span>, {
+      activeCount: io.sockets.adapter.rooms.get(<span class="str">`cohort_${cohortId}`</span>)?.size
+    });
+  });
+});</code></pre>
+      </div>
+    </div>
+
+    <div class="live-demo-box">
+      <div class="live-demo-head">
+        <h4><i class="fas fa-vial" style="color:#06b6d4"></i> Interactive Simulator: Redis Pub/Sub Broadcast</h4>
+        <button class="btn-run-code" onclick="testRedisPubSub()"><i class="fas fa-bolt"></i> Trigger Telemetry Broadcast</button>
+      </div>
+      <div class="console-output" id="redisOutput">Click "Trigger Telemetry Broadcast" to simulate Redis PubSub dispatch.</div>
+    </div>
+  </section>
+
+  <!-- 4. CODE SANDBOX RUNNER -->
+  <section class="tech-section" id="sandbox" style="--sec-accent:linear-gradient(90deg,#8b5cf6,#a78bfa)">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <div class="sec-icon" style="color:#8b5cf6"><i class="fas fa-terminal"></i></div>
+        <div class="sec-title-wrap">
+          <h2>04. Docker-Isolated Code Sandbox Runner</h2>
+          <p>Secure in-browser execution environment for Python, NumPy, Pandas, Scikit-learn, and SQL challenges.</p>
+        </div>
+      </div>
+      <div class="sec-pills">
+        <span class="tech-tag">Docker Containers</span>
+        <span class="tech-tag">Judge0 / Piston</span>
+        <span class="tech-tag">Memory Capped (512MB)</span>
+        <span class="tech-tag">CPU Quotas (0.5 vCPU)</span>
+        <span class="tech-tag">Network Isolated</span>
+      </div>
+    </div>
+
+    <div class="sec-grid">
+      <div class="arch-card">
+        <h4><i class="fas fa-shield-alt"></i> Security &amp; Sandbox Enforcement</h4>
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-content">
+            <h5>Ephemeral Micro-Containers</h5>
+            <p>Every student run spawns an isolated container with an execution timeout of 10 seconds.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-content">
+            <h5>Resource Quotas &amp; Fork-Bomb Prevention</h5>
+            <p>Cgroups limit memory to 512MB and disable raw socket access to prevent arbitrary network egress.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-content">
+            <h5>Preloaded AI/ML Wheel Cache</h5>
+            <p>NumPy, Pandas, Scikit-learn, and Matplotlib pre-baked into root image for instant 50ms startup time.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-box">
+        <div class="code-box-header">
+          <span class="code-box-title"><i class="fas fa-file-code"></i> sandbox/docker-compose.yml</span>
+          <button class="code-box-copy">Copy</button>
+        </div>
+        <pre><code><span class="kw">version</span>: <span class="str">'3.8'</span>
+<span class="kw">services</span>:
+  <span class="fn">code_runner</span>:
+    <span class="kw">image</span>: SHARDA/python-datascience:3.11-slim
+    <span class="kw">deploy</span>:
+      <span class="kw">resources</span>:
+        <span class="kw">limits</span>:
+          <span class="kw">cpus</span>: <span class="str">'0.50'</span>
+          <span class="kw">memory</span>: <span class="num">512M</span>
+    <span class="kw">security_opt</span>:
+      - no-new-privileges:true
+    <span class="kw">network_mode</span>: none
+    <span class="kw">read_only</span>: true
+    <span class="kw">tmpfs</span>:
+      - /tmp:rw,noexec,nosuid,size=64M</code></pre>
+      </div>
+    </div>
+
+    <div class="live-demo-box">
+      <div class="live-demo-head">
+        <h4><i class="fas fa-vial" style="color:#8b5cf6"></i> Interactive Simulator: Safe Execution Runner</h4>
+        <button class="btn-run-code" onclick="testDockerSandbox()"><i class="fas fa-play"></i> Run Sandbox Test</button>
+      </div>
+      <div class="console-output" id="sandboxOutput">Click "Run Sandbox Test" to verify container isolation & quotas.</div>
+    </div>
+  </section>
+
+  <!-- 5. DATABASE & VECTOR STORE -->
+  <section class="tech-section" id="database" style="--sec-accent:linear-gradient(90deg,#f59e0b,#d97706)">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <div class="sec-icon" style="color:#f59e0b"><i class="fas fa-database"></i></div>
+        <div class="sec-title-wrap">
+          <h2>05. Database, Caching &amp; Vector Store</h2>
+          <p>Relational persistence in PostgreSQL 16, dense embeddings in pgvector, and S3 object storage for datasets.</p>
+        </div>
+      </div>
+      <div class="sec-pills">
+        <span class="tech-tag">PostgreSQL 16</span>
+        <span class="tech-tag">pgvector (HNSW)</span>
+        <span class="tech-tag">ChromaDB</span>
+        <span class="tech-tag">AWS S3 / MinIO</span>
+        <span class="tech-tag">Redis 7</span>
+      </div>
+    </div>
+
+    <div class="sec-grid">
+      <div class="arch-card">
+        <h4><i class="fas fa-server"></i> Data Tier Architecture</h4>
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-content">
+            <h5>PostgreSQL + pgvector Dual Engine</h5>
+            <p>Stores standard academic records and 1536-dimensional OpenAI embeddings in unified tables.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-content">
+            <h5>Hierarchical Navigable Small World (HNSW)</h5>
+            <p>HNSW indexing on vector columns achieves sub-5ms cosine similarity search across 50,000+ course chunks.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-content">
+            <h5>Dataset Storage &amp; Signed URLs</h5>
+            <p>Large employee attrition CSVs and capstone data files streamed securely via pre-signed S3 URLs.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-box">
+        <div class="code-box-header">
+          <span class="code-box-title"><i class="fas fa-file-code"></i> db/migrations/vector_search.sql</span>
+          <button class="code-box-copy">Copy</button>
+        </div>
+        <pre><code><span class="kw">CREATE EXTENSION IF NOT EXISTS</span> vector;
+
+<span class="kw">CREATE TABLE</span> document_chunks (
+    id <span class="kw">BIGSERIAL PRIMARY KEY</span>,
+    day_id <span class="kw">INT NOT NULL</span>,
+    content <span class="kw">TEXT NOT NULL</span>,
+    embedding <span class="fn">vector</span>(<span class="num">1536</span>)
+);
+
+<span class="cm">-- Create HNSW Index for ultra-fast cosine similarity</span>
+<span class="kw">CREATE INDEX ON</span> document_chunks 
+<span class="kw">USING</span> hnsw (embedding vector_cosine_ops)
+<span class="kw">WITH</span> (m = <span class="num">16</span>, ef_construction = <span class="num">64</span>);</code></pre>
+      </div>
+    </div>
+
+    <div class="live-demo-box">
+      <div class="live-demo-head">
+        <h4><i class="fas fa-vial" style="color:#f59e0b"></i> Interactive Simulator: pgvector Similarity Query</h4>
+        <button class="btn-run-code" onclick="testVectorSearch()"><i class="fas fa-search"></i> Test HNSW Vector Query</button>
+      </div>
+      <div class="console-output" id="vectorOutput">Click "Test HNSW Vector Query" to perform cosine similarity search.</div>
+    </div>
+  </section>
+
+  <!-- 6. AI & LLM FOUNDATION -->
+  <section class="tech-section" id="ai" style="--sec-accent:linear-gradient(90deg,#ec4899,#f43f5e)">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <div class="sec-icon" style="color:#ec4899"><i class="fas fa-brain"></i></div>
+        <div class="sec-title-wrap">
+          <h2>06. AI &amp; Generative AI Foundation Layer</h2>
+          <p>Pluggable LLM gateways, LangChain RAG pipelines, and automated rubric grading engines.</p>
+        </div>
+      </div>
+      <div class="sec-pills">
+        <span class="tech-tag">Claude 3.5 Sonnet</span>
+        <span class="tech-tag">GPT-4o</span>
+        <span class="tech-tag">LangChain</span>
+        <span class="tech-tag">LlamaIndex</span>
+        <span class="tech-tag">RAG Pipeline</span>
+      </div>
+    </div>
+
+    <div class="sec-grid">
+      <div class="arch-card">
+        <h4><i class="fas fa-robot"></i> RAG &amp; Automated AI Teaching Assistant</h4>
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-content">
+            <h5>Dense Retrieval Augmented Prompting</h5>
+            <p>Retrieved syllabus snippets augment student queries before LLM inference, preventing hallucinations.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-content">
+            <h5>Automated Code Feedback &amp; Rubric Scoring</h5>
+            <p>AI evaluates student Python code against PEP8 standards, algorithmic efficiency, and edge case handling.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-content">
+            <h5>Pluggable Model Switching</h5>
+            <p>Seamless fallback between cloud models and local Ollama instances for low-latency campus networks.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-box">
+        <div class="code-box-header">
+          <span class="code-box-title"><i class="fas fa-file-code"></i> rag/assistant_chain.py</span>
+          <button class="code-box-copy">Copy</button>
+        </div>
+        <pre><code><span class="kw">from</span> langchain_core.prompts <span class="kw">import</span> ChatPromptTemplate
+<span class="kw">from</span> langchain_anthropic <span class="kw">import</span> ChatAnthropic
+<span class="kw">from</span> langchain_core.output_parsers <span class="kw">import</span> StrOutputParser
+
+prompt = ChatPromptTemplate.from_template(<span class="str">"""
+You are the SHARDA LMS AI Teaching Assistant.
+Answer strictly based on the provided curriculum context:
+{context}
+
+Question: {question}
+"""</span>)
+
+llm = ChatAnthropic(model=<span class="str">"claude-3-5-sonnet-20241022"</span>, temperature=<span class="num">0.1</span>)
+rag_chain = prompt | llm | StrOutputParser()</code></pre>
+      </div>
+    </div>
+
+    <div class="live-demo-box">
+      <div class="live-demo-head">
+        <h4><i class="fas fa-vial" style="color:#ec4899"></i> Interactive Simulator: Grounded RAG Assistant</h4>
+        <button class="btn-run-code" onclick="testRagGeneration()"><i class="fas fa-magic"></i> Run RAG Chain</button>
+      </div>
+      <div class="console-output" id="ragOutput">Click "Run RAG Chain" to test grounded retrieval-augmented generation.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer style="border-top:1px solid var(--border);padding:32px 24px;text-align:center;background:var(--bg2)">
+  <div style="max-width:1200px;margin:0 auto">
+    <p style="font-size:13px;color:var(--sub)">&copy; 2026 Sharda University &middot; 60-Hour AI/DS/GenAI Placement Accelerator LMS &middot; All Rights Reserved</p>
+    <p style="margin-top:8px;font-size:12px;color:rgba(148,163,184,0.85)">
+      <i class="fas fa-code" style="color:#6366f1;margin-right:4px"></i> This theme developed and managed by <strong style="color:#e2e8f0">Prof. Anjit Raja R</strong> @ Copyrighted 2026
+    </p>
+  </div>
+</footer>
+
+<script src="theme.js"></script>
+<script src="tech-stack.js"></script>
+</body>
+</html>

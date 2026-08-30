@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Day 10 — Generative AI & LLMs II — RAG Systems | SHARDA UNIVERSITY LMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="day.css"/>`n  <link rel="stylesheet" href="topic-panel.css"/>
+  <style>
+    :root { --col:#8b5cf6; --col2:#a78bfa; --glow-col:color-mix(in srgb,#8b5cf6 15%,transparent); }
+    .phase-badge { background:color-mix(in srgb,#8b5cf6 15%,transparent); color:#8b5cf6; border-color:color-mix(in srgb,#8b5cf6 40%,transparent); }
+    .day-label { color:#8b5cf6; }
+    .day-number-box { border-color:#8b5cf6; color:#8b5cf6; background:color-mix(in srgb,#8b5cf6 8%,transparent); }
+  </style>
+  <link rel="stylesheet" href="theme.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="day-nav">
+  <div class="day-nav-inner">
+    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Portal</a>
+    <div class="day-nav-brand">
+      <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+      <span class="brand-name">SHARDA UNIVERSITY &mdash; AI/DS/GenAI LMS</span>
+    </div>
+    <div class="day-pagination">
+      <span class="pg-day">Day 10 of 12</span>
+      <a href="day9.html" class="pg-btn"><i class="fas fa-chevron-left"></i> Prev</a>
+      <a href="day11.html" class="pg-btn">Next <i class="fas fa-chevron-right"></i></a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="day-hero">
+  <div class="day-hero-grid"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <span class="phase-badge"><i class="fas fa-layer-group"></i> Phase III — GenAI & LLM</span>
+        <div class="day-label">Day 10 &mdash; 5 Hours &mdash; 20% Concept · 30% Demo · 35% Lab · 15% Assessment</div>
+        <h1 class="day-title">Generative AI & LLMs II — RAG Systems</h1>
+        <p class="day-subtitle">Build a Retrieval-Augmented Generation pipeline — ground AI answers in real documents</p>
+        <div class="day-meta-row">
+          <span class="meta-chip" style="color:#8b5cf6;border-color:color-mix(in srgb,#8b5cf6 30%,transparent);background:color-mix(in srgb,#8b5cf6 8%,transparent)">
+            <i class="fas fa-book-reader"></i> Education / Knowledge Management
+          </span>
+          <span class="meta-chip"><i class="fas fa-clock"></i> 5 Hours</span>
+          <span class="meta-chip"><i class="fas fa-calendar-day"></i> Day 10 of 12</span>
+          <span class="meta-chip"><i class="fas fa-tools"></i> 5 Tools</span>
+        </div>
+      </div>
+      <div class="day-number-box">
+        <span class="dn-label">Day</span>
+        <span class="dn-num">10</span>
+        <span class="dn-of">of 12</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KPI BAR -->
+<div class="kpi-bar">
+  <div class="kpi-item">
+    <span class="kpi-label">Session Duration</span>
+    <span class="kpi-value" style="color:#8b5cf6">5 Hours</span>
+    <span class="kpi-sub">6 structured blocks</span>
+  </div>
+  <div class="kpi-item">
+    <span class="kpi-label">Case Study Domain</span>
+    <span class="kpi-value" style="font-size:14px;padding-top:4px">Education / Knowledge Management</span>
+    <span class="kpi-sub">Real industry scenario</span>
+  </div>
+  <div class="kpi-item">
+    <span class="kpi-label">Deliverable</span>
+    <span class="kpi-value" style="font-size:13px;padding-top:4px">RAG-Based AI Application</span>
+    <span class="kpi-sub">5 submission items</span>
+  </div>
+  <div class="kpi-item">
+    <span class="kpi-label">Primary Tools</span>
+    <span class="kpi-value">5</span>
+    <span class="kpi-sub">Python, LangChain / LlamaIndex & more</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+  <div class="day-main">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-col">
+
+      <!-- Technical Coverage -->
+      <div class="coverage-card">
+        <h2 class="sec-title" style="color:#8b5cf6"><i class="fas fa-book-open"></i> Technical Coverage</h2>
+        <div class="coverage-grid">
+          
+        <div class="cov-item">
+          <div class="cov-icon" style="background:color-mix(in srgb,#8b5cf6 18%,transparent);color:#8b5cf6">
+            <i class="fas fa-cut"></i>
+          </div>
+          <div class="cov-content">
+            <h5>Document Chunking Strategies</h5>
+            <p>Fixed-size, recursive, semantic, and sentence-based chunking. Chunk size vs overlap tradeoffs. When each strategy is appropriate.</p>
+          </div>
+        </div>
+        <div class="cov-item">
+          <div class="cov-icon" style="background:color-mix(in srgb,#8b5cf6 18%,transparent);color:#8b5cf6">
+            <i class="fas fa-vector-square"></i>
+          </div>
+          <div class="cov-content">
+            <h5>Embeddings & Semantic Search</h5>
+            <p>Word embeddings vs sentence embeddings. OpenAI text-embedding-3, cosine similarity, dot product. Why semantic > keyword search for knowledge retrieval.</p>
+          </div>
+        </div>
+        <div class="cov-item">
+          <div class="cov-icon" style="background:color-mix(in srgb,#8b5cf6 18%,transparent);color:#8b5cf6">
+            <i class="fas fa-database"></i>
+          </div>
+          <div class="cov-content">
+            <h5>Vector Databases</h5>
+            <p>ChromaDB setup, collection creation, add/query/delete. Index types (HNSW). When to use Chroma vs pgvector vs Pinecone.</p>
+          </div>
+        </div>
+        <div class="cov-item">
+          <div class="cov-icon" style="background:color-mix(in srgb,#8b5cf6 18%,transparent);color:#8b5cf6">
+            <i class="fas fa-project-diagram"></i>
+          </div>
+          <div class="cov-content">
+            <h5>RAG Architecture</h5>
+            <p>Ingestion pipeline (offline) vs retrieval pipeline (online). Naive RAG → Advanced RAG: re-ranking, HyDE, query expansion, multi-query.</p>
+          </div>
+        </div>
+        <div class="cov-item">
+          <div class="cov-icon" style="background:color-mix(in srgb,#8b5cf6 18%,transparent);color:#8b5cf6">
+            <i class="fas fa-link"></i>
+          </div>
+          <div class="cov-content">
+            <h5>LangChain / LlamaIndex</h5>
+            <p>Chain abstraction, RetrievalQA chain, ConversationalRetrievalChain, memory types. LlamaIndex nodes, query engines, and routers.</p>
+          </div>
+        </div>
+        <div class="cov-item">
+          <div class="cov-icon" style="background:color-mix(in srgb,#8b5cf6 18%,transparent);color:#8b5cf6">
+            <i class="fas fa-comment-dots"></i>
+          </div>
+          <div class="cov-content">
+            <h5>Conversation & Memory</h5>
+            <p>Chat history management, ConversationBufferMemory, session state in Streamlit. Building a multi-turn knowledge assistant.</p>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- Session Timeline -->
+      <div class="session-card">
+        <h2 class="sec-title" style="color:#8b5cf6"><i class="fas fa-clock"></i> 5-Hour Session Timeline</h2>
+        <div class="session-timeline">
+          
+        <div class="st-block">
+          <div class="st-num" style="background:color-mix(in srgb,#8b5cf6 20%,transparent);color:#8b5cf6;border-color:#8b5cf6">01</div>
+          <div class="st-content">
+            <div class="st-header">
+              <span class="st-title">Industry Problem Brief</span>
+              <div class="st-meta">
+                <span class="st-dur"><i class="fas fa-clock"></i> 20 min</span>
+                <span class="st-pct">7%</span>
+              </div>
+            </div>
+            <div class="st-output"><i class="fas fa-box-open"></i> Output: Problem understanding + questions</div>
+            <div class="st-detail">University scenario: 10 000 pages of policies, syllabi, and FAQs. Students and staff waste hours searching. Build a chatbot that answers in seconds, citing the source document.</div>
+          </div>
+        </div>
+        <div class="st-block">
+          <div class="st-num" style="background:color-mix(in srgb,#8b5cf6 20%,transparent);color:#8b5cf6;border-color:#8b5cf6">02</div>
+          <div class="st-content">
+            <div class="st-header">
+              <span class="st-title">Concept & Technical Explanation</span>
+              <div class="st-meta">
+                <span class="st-dur"><i class="fas fa-clock"></i> 60 min</span>
+                <span class="st-pct">20%</span>
+              </div>
+            </div>
+            <div class="st-output"><i class="fas fa-box-open"></i> Output: Structured notes + concept map</div>
+            <div class="st-detail">Why standard LLMs hallucinate on private data. RAG architecture from first principles: chunk → embed → store → retrieve → generate. Diagram drawn live.</div>
+          </div>
+        </div>
+        <div class="st-block">
+          <div class="st-num" style="background:color-mix(in srgb,#8b5cf6 20%,transparent);color:#8b5cf6;border-color:#8b5cf6">03</div>
+          <div class="st-content">
+            <div class="st-header">
+              <span class="st-title">Live Coding / Expert Demonstration</span>
+              <div class="st-meta">
+                <span class="st-dur"><i class="fas fa-clock"></i> 60 min</span>
+                <span class="st-pct">20%</span>
+              </div>
+            </div>
+            <div class="st-output"><i class="fas fa-box-open"></i> Output: Working reference notebook</div>
+            <div class="st-detail">Trainer builds the full RAG pipeline live: load university PDFs → chunk → embed → store in Chroma → retrieval chain → Streamlit chat UI with source display.</div>
+          </div>
+        </div>
+        <div class="st-block">
+          <div class="st-num" style="background:color-mix(in srgb,#8b5cf6 20%,transparent);color:#8b5cf6;border-color:#8b5cf6">04</div>
+          <div class="st-content">
+            <div class="st-header">
+              <span class="st-title">Guided Hands-on Lab</span>
+              <div class="st-meta">
+                <span class="st-dur"><i class="fas fa-clock"></i> 90 min</span>
+                <span class="st-pct">30%</span>
+              </div>
+            </div>
+            <div class="st-output"><i class="fas fa-box-open"></i> Output: Working lab solution</div>
+            <div class="st-detail">Students build their own RAG app on a provided document corpus (company HR handbook + product manual). Must achieve correct answers on 8/10 test questions.</div>
+          </div>
+        </div>
+        <div class="st-block">
+          <div class="st-num" style="background:color-mix(in srgb,#8b5cf6 20%,transparent);color:#8b5cf6;border-color:#8b5cf6">05</div>
+          <div class="st-content">
+            <div class="st-header">
+              <span class="st-title">Case Study Challenge</span>
+              <div class="st-meta">
+                <span class="st-dur"><i class="fas fa-clock"></i> 40 min</span>
+                <span class="st-pct">13%</span>
+              </div>
+            </div>
+            <div class="st-output"><i class="fas fa-box-open"></i> Output: Case-study solution</div>
+            <div class="st-detail">Evaluation sprint: students test each other's RAG apps with adversarial questions. Document which questions fail and propose a fix.</div>
+          </div>
+        </div>
+        <div class="st-block">
+          <div class="st-num" style="background:color-mix(in srgb,#8b5cf6 20%,transparent);color:#8b5cf6;border-color:#8b5cf6">06</div>
+          <div class="st-content">
+            <div class="st-header">
+              <span class="st-title">Assessment & Review</span>
+              <div class="st-meta">
+                <span class="st-dur"><i class="fas fa-clock"></i> 30 min</span>
+                <span class="st-pct">10%</span>
+              </div>
+            </div>
+            <div class="st-output"><i class="fas fa-box-open"></i> Output: Score + feedback + action item</div>
+            <div class="st-detail">Architecture diagram review — students explain their RAG pipeline to the class. Introduction to Capstone: team formation and domain selection starts today.</div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- Case Study -->
+      <div class="case-card">
+        <div class="case-domain-badge" style="background:color-mix(in srgb,#8b5cf6 12%,transparent);color:#8b5cf6;border-color:color-mix(in srgb,#8b5cf6 35%,transparent)">
+          <i class="fas fa-book-reader"></i> Education / Knowledge Management
+        </div>
+        <h2 class="case-title">Case Study: University Knowledge Assistant</h2>
+        <p class="case-desc">
+          This real-world industry scenario is the backbone of today's session.
+          Every concept taught and every lab exercise is anchored to this problem —
+          ensuring that learning is immediately applicable, not abstract.
+          Students work through this case progressively across all six session blocks,
+          and the final solution becomes part of their GitHub portfolio deliverable.
+        </p>
+      </div>
+
+    </div><!-- /left-col -->
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- Deliverable -->
+      <div class="s-card">
+        <div class="s-card-title" style="color:#8b5cf6"><i class="fas fa-box-open"></i> Today's Deliverable</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:12px;color:#fff">RAG-Based AI Application</div>
+        <div class="deliverable-list">
+          <div class="dl-item"><i class="fas fa-check-circle"></i><span>Document ingestion pipeline: PDF → chunks → embeddings</span></div><div class="dl-item"><i class="fas fa-check-circle"></i><span>Vector store setup (ChromaDB) with similarity search</span></div><div class="dl-item"><i class="fas fa-check-circle"></i><span>Retrieval chain: query → top-k chunks → LLM grounded answer</span></div><div class="dl-item"><i class="fas fa-check-circle"></i><span>University FAQ chatbot with source citations</span></div><div class="dl-item"><i class="fas fa-check-circle"></i><span>Streamlit chat UI with conversation history</span></div>
+        </div>
+      </div>
+
+      <!-- Tools -->
+      <div class="s-card">
+        <div class="s-card-title" style="color:#8b5cf6"><i class="fas fa-tools"></i> Tools & Environment</div>
+        <div class="tools-grid">
+          <span class="tool-pill"><i class="fas fa-tools"></i>Python</span><span class="tool-pill"><i class="fas fa-tools"></i>LangChain / LlamaIndex</span><span class="tool-pill"><i class="fas fa-tools"></i>ChromaDB</span><span class="tool-pill"><i class="fas fa-tools"></i>OpenAI Embeddings</span><span class="tool-pill"><i class="fas fa-tools"></i>Streamlit</span>
+        </div>
+      </div>
+
+      <!-- Assessment -->
+      <div class="s-card">
+        <div class="s-card-title" style="color:#8b5cf6"><i class="fas fa-clipboard-check"></i> Assessment Method</div>
+        <div class="assessment-box" style="background:color-mix(in srgb,#8b5cf6 8%,transparent);border-color:color-mix(in srgb,#8b5cf6 30%,transparent);color:#e2e8f0">
+          RAG app correctness test (10 factual questions) + architecture diagram explanation
+        </div>
+      </div>
+
+      <!-- Placement Skills -->
+      <div class="s-card">
+        <div class="s-card-title" style="color:#8b5cf6"><i class="fas fa-briefcase"></i> Placement Focus Skills</div>
+        <div class="ps-list">
+          <div class="ps-item"><i class="fas fa-check" style="color:#8b5cf6"></i><span>RAG — #1 GenAI architecture pattern in enterprise AI JDs</span></div><div class="ps-item"><i class="fas fa-check" style="color:#8b5cf6"></i><span>Vector databases — rapidly becoming a core infra skill</span></div><div class="ps-item"><i class="fas fa-check" style="color:#8b5cf6"></i><span>LangChain/LlamaIndex — standard toolchain for AI engineers</span></div><div class="ps-item"><i class="fas fa-check" style="color:#8b5cf6"></i><span>Grounded AI design — critical for regulated and enterprise contexts</span></div>
+        </div>
+      </div>
+
+      <!-- PO Badges -->
+      <div class="s-card">
+        <div class="s-card-title" style="color:#10b981"><i class="fas fa-medal"></i> Program Outcomes Unlocked</div>
+        <div class="po-list">
+          <div class="po-item"><i class="fas fa-medal"></i>PO8 — GenAI & LLM Engineering</div><div class="po-item"><i class="fas fa-medal"></i>PO9 — RAG System Design</div>
+        </div>
+      <!-- Quick Actions -->
+      <div class="quick-actions-card">
+        <h5><i class="fas fa-bolt" style="color:#f59e0b"></i> Learning Tools</h5>
+        <a href="quiz.html" class="qa-btn qa-quiz"><i class="fas fa-list-check"></i> Take Assessment Quiz</a>
+        <a href="progress.html" class="qa-btn qa-prog"><i class="fas fa-chart-line"></i> View Progress Dashboard</a>
+      </div>
+
+      <!-- Next Day -->
+      
+        <div class="next-day-card">
+          <h5>Next: Day 11</h5>
+          <p>Capstone Project — Build</p>
+          <a href="day11.html" class="btn-block"><i class="fas fa-arrow-right"></i> Continue to Day 11</a>
+        </div>
+
+    </div><!-- /sidebar -->
+
+  </div><!-- /day-main -->
+</div><!-- /container -->
+
+
+<footer style="border-top:1px solid rgba(255,255,255,0.08);padding:28px 24px;text-align:center;background:rgba(17,17,24,0.95);margin-top:40px">
+  <div style="max-width:1200px;margin:0 auto">
+    <p style="font-size:13px;color:#94a3b8">&copy; 2026 Sharda University &middot; 60-Hour AI/DS/GenAI Placement Accelerator LMS &middot; All Rights Reserved</p>
+    <p style="margin-top:8px;font-size:12px;color:rgba(148,163,184,0.85)">
+      <i class="fas fa-code" style="color:#6366f1;margin-right:4px"></i> This theme developed and managed by <strong style="color:#e2e8f0">Prof. Anjit Raja R</strong> @ Copyrighted 2026
+    </p>
+  </div>
+</footer>
+
+<script src="day10-topics.js"></script>
+<script>
+(function() {
+  function tryWire() {
+    if (typeof window.DAY10_TOPICS === 'undefined') { setTimeout(tryWire, 50); return; }
+    window.DAY1_TOPICS = window.DAY10_TOPICS;
+    var script = document.createElement('script');
+    script.src = 'topic-panel.js';
+    document.body.appendChild(script);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', tryWire); } else { tryWire(); }
+})();
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

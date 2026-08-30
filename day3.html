@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Day 3 — Statistics & Exploratory Data Analysis | SHARDA UNIVERSITY LMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="day.css"/>
+  <link rel="stylesheet" href="topic-panel.css"/>
+  <style>
+    :root { --col:#6366f1; --col2:#8b5cf6; --glow-col:color-mix(in srgb,#6366f1 15%,transparent); }
+    .phase-badge { background:color-mix(in srgb,#6366f1 15%,transparent); color:#6366f1; border-color:color-mix(in srgb,#6366f1 40%,transparent); }
+    .day-label { color:#6366f1; }
+    .day-number-box { border-color:#6366f1; color:#6366f1; background:color-mix(in srgb,#6366f1 8%,transparent); }
+  </style>
+  <link rel="stylesheet" href="theme.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="day-nav">
+  <div class="day-nav-inner">
+    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Portal</a>
+    <div class="day-nav-brand">
+      <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+      <span class="brand-name">SHARDA UNIVERSITY &mdash; AI/DS/GenAI LMS</span>
+    </div>
+    <div class="day-pagination">
+      <span class="pg-day">Day 3 of 12</span>
+      <a href="day2.html" class="pg-btn"><i class="fas fa-chevron-left"></i> Prev</a>
+      <a href="day4.html" class="pg-btn">Next <i class="fas fa-chevron-right"></i></a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="day-hero">
+  <div class="day-hero-grid"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <span class="phase-badge"><i class="fas fa-layer-group"></i> Phase I — Foundation</span>
+        <div class="day-label">Day 3 &mdash; 5 Hours &mdash; 20% Concept · 30% Demo · 35% Lab · 15% Assessment</div>
+        <h1 class="day-title">Statistics & Exploratory Data Analysis</h1>
+        <p class="day-subtitle">Transform raw numbers into business insight through rigorous statistical thinking</p>
+        <div class="day-meta-row">
+          <span class="meta-chip" style="color:#6366f1;border-color:color-mix(in srgb,#6366f1 30%,transparent);background:color-mix(in srgb,#6366f1 8%,transparent)">
+            <i class="fas fa-user-minus"></i> Human Resources / People Analytics
+          </span>
+          <span class="meta-chip"><i class="fas fa-clock"></i> 5 Hours</span>
+          <span class="meta-chip"><i class="fas fa-calendar-day"></i> Day 3 of 12</span>
+          <span class="meta-chip"><i class="fas fa-tools"></i> 5 Tools</span>
+        </div>
+      </div>
+      <div class="day-number-box">
+        <span class="dn-label">Day</span>
+        <span class="dn-num">03</span>
+        <span class="dn-of">of 12</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KPI BAR -->
+<div class="kpi-bar">
+  <div class="kpi-item">
+    <span class="kpi-label">Session Duration</span>
+    <span class="kpi-value" style="color:#6366f1">5 Hours</span>
+    <span class="kpi-sub">6 structured blocks</span>
+  </div>
+  <div class="kpi-item">
+    <span class="kpi-label">Case Study Domain</span>
+    <span class="kpi-value" style="font-size:14px;padding-top:4px">Human Resources / People Analytics</span>
+    <span class="kpi-sub">Real industry scenario</span>
+  </div>
+  <div class="kpi-item">
+    <span class="kpi-label">Deliverable</span>
+    <span class="kpi-value" style="font-size:13px;padding-top:4px">Full EDA Report</span>
+    <span class="kpi-sub">5 submission items</span>
+  </div>
+  <div class="kpi-item">
+    <span class="kpi-label">Primary Tools</span>
+    <span class="kpi-value">5</span>
+    <span class="kpi-sub">Python 3.10+, Pandas & more</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+  <div class="day-main">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-col">
+
+      <!-- Technical Coverage -->
+      <div class="coverage-card">
+        <h2 class="sec-title" style="color:#6366f1"><i class="fas fa-book-open"></i> Technical Coverage</h2>
+        <div class="coverage-grid">
+          
+        <div class="cov-item">
+          <div class="cov-icon" style="background:color-mix(in srgb,#6366f1 18%,transparent);color:#6366f1">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <div class="cov-content">
+            <h5>Descriptive Statistics</h5>
+            <p>Mean, median, mode, variance, standard deviation, IQR, skewness, kurtosis — and when each metric matters.</p>
+          </div>
+        </div>
+        <div class="cov-item">
+          <div class="cov-icon" style="background:color-mix(in srgb,#6366f1 18%,transparent);color:#6366f1">
+            <i class="fas fa-bell"></i>
+          </div>
+          <div class="cov-content">
+            <h5>Probability Distributions</h5>
+            <p>Normal, binomial, Poisson distributions. Z-scores, standard normal table, CLT intuition for sampling.</p>
+          </div>
+        </div>
+        <div class="cov-item">
+          <div class="cov-icon" style="background:color-mix(in srgb,#6366f1 18%,transparent);color:#6366f1">
+            <i class="fas fa-vial"></i>
+          </div>
+          <div class="cov-content">
+            <h5>Hypothesis Testing</h5>
+            <p>Null vs alternative hypothesis, p-value, t-test, chi-square test for categorical variables, confidence intervals.</p>
+          </div>
+        </div>
+        <div class="cov-item">
+          <div class="cov-icon" style="background:color-mix(in srgb,#6366f1 18%,transparent);color:#6366f1">
+            <i class="fas fa-project-diagram"></i>
+          </div>
+          <div class="cov-content">
+            <h5>Correlation & Causation</h5>
+            <p>Pearson & Spearman correlation, heatmaps, spurious correlations. Feature relationships for attrition risk.</p>
+          </div>
+        </div>
+        <div class="cov-item">
+          <div class="cov-icon" style="background:color-mix(in srgb,#6366f1 18%,transparent);color:#6366f1">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <div class="cov-content">
+            <h5>Univariate & Bivariate Analysis</h5>
+            <p>Histograms, box plots, violin plots, scatter plots, pair plots. Identifying outliers, skew, and target leakage.</p>
+          </div>
+        </div>
+        <div class="cov-item">
+          <div class="cov-icon" style="background:color-mix(in srgb,#6366f1 18%,transparent);color:#6366f1">
+            <i class="fas fa-eye"></i>
+          </div>
+          <div class="cov-content">
+            <h5>EDA Methodology</h5>
+            <p>Structured 5-step EDA framework: Profile → Visualise → Correlate → Segment → Hypothesise.</p>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- Session Timeline -->
+      <div class="session-card">
+        <h2 class="sec-title" style="color:#6366f1"><i class="fas fa-clock"></i> 5-Hour Session Timeline</h2>
+        <div class="session-timeline">
+          
+        <div class="st-block">
+          <div class="st-num" style="background:color-mix(in srgb,#6366f1 20%,transparent);color:#6366f1;border-color:#6366f1">01</div>
+          <div class="st-content">
+            <div class="st-header">
+              <span class="st-title">Industry Problem Brief</span>
+              <div class="st-meta">
+                <span class="st-dur"><i class="fas fa-clock"></i> 20 min</span>
+                <span class="st-pct">7%</span>
+              </div>
+            </div>
+            <div class="st-output"><i class="fas fa-box-open"></i> Output: Problem understanding + questions</div>
+            <div class="st-detail">HR director scenario: 23% annual attrition is costing the company ₹2.4 Cr/year. Students must identify which departments and roles are at risk using data.</div>
+          </div>
+        </div>
+        <div class="st-block">
+          <div class="st-num" style="background:color-mix(in srgb,#6366f1 20%,transparent);color:#6366f1;border-color:#6366f1">02</div>
+          <div class="st-content">
+            <div class="st-header">
+              <span class="st-title">Concept & Technical Explanation</span>
+              <div class="st-meta">
+                <span class="st-dur"><i class="fas fa-clock"></i> 60 min</span>
+                <span class="st-pct">20%</span>
+              </div>
+            </div>
+            <div class="st-output"><i class="fas fa-box-open"></i> Output: Structured notes + concept map</div>
+            <div class="st-detail">Statistics theory: distributions, hypothesis testing, correlation. Why statistics matters before ML — 'garbage in, garbage out' with live examples.</div>
+          </div>
+        </div>
+        <div class="st-block">
+          <div class="st-num" style="background:color-mix(in srgb,#6366f1 20%,transparent);color:#6366f1;border-color:#6366f1">03</div>
+          <div class="st-content">
+            <div class="st-header">
+              <span class="st-title">Live Coding / Expert Demonstration</span>
+              <div class="st-meta">
+                <span class="st-dur"><i class="fas fa-clock"></i> 60 min</span>
+                <span class="st-pct">20%</span>
+              </div>
+            </div>
+            <div class="st-output"><i class="fas fa-box-open"></i> Output: Working reference notebook</div>
+            <div class="st-detail">Trainer runs a live EDA: loading IBM HR Attrition dataset → profiling → univariate plots → correlation heatmap → attrition breakdown by department/age/income.</div>
+          </div>
+        </div>
+        <div class="st-block">
+          <div class="st-num" style="background:color-mix(in srgb,#6366f1 20%,transparent);color:#6366f1;border-color:#6366f1">04</div>
+          <div class="st-content">
+            <div class="st-header">
+              <span class="st-title">Guided Hands-on Lab</span>
+              <div class="st-meta">
+                <span class="st-dur"><i class="fas fa-clock"></i> 90 min</span>
+                <span class="st-pct">30%</span>
+              </div>
+            </div>
+            <div class="st-output"><i class="fas fa-box-open"></i> Output: Working lab solution</div>
+            <div class="st-detail">Students recreate the EDA on a masked version of the dataset and extend it with 5 additional analyses specified in the lab instructions.</div>
+          </div>
+        </div>
+        <div class="st-block">
+          <div class="st-num" style="background:color-mix(in srgb,#6366f1 20%,transparent);color:#6366f1;border-color:#6366f1">05</div>
+          <div class="st-content">
+            <div class="st-header">
+              <span class="st-title">Case Study Challenge</span>
+              <div class="st-meta">
+                <span class="st-dur"><i class="fas fa-clock"></i> 40 min</span>
+                <span class="st-pct">13%</span>
+              </div>
+            </div>
+            <div class="st-output"><i class="fas fa-box-open"></i> Output: Case-study solution</div>
+            <div class="st-detail">Students must identify the top 3 attrition predictors, back each with a visualisation, and write a 3-sentence business recommendation.</div>
+          </div>
+        </div>
+        <div class="st-block">
+          <div class="st-num" style="background:color-mix(in srgb,#6366f1 20%,transparent);color:#6366f1;border-color:#6366f1">06</div>
+          <div class="st-content">
+            <div class="st-header">
+              <span class="st-title">Assessment & Review</span>
+              <div class="st-meta">
+                <span class="st-dur"><i class="fas fa-clock"></i> 30 min</span>
+                <span class="st-pct">10%</span>
+              </div>
+            </div>
+            <div class="st-output"><i class="fas fa-box-open"></i> Output: Score + feedback + action item</div>
+            <div class="st-detail">Trainer reviews 3 student EDA reports on-screen; class votes on the most insightful visualisation. Reports pushed to GitHub.</div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- Case Study -->
+      <div class="case-card">
+        <div class="case-domain-badge" style="background:color-mix(in srgb,#6366f1 12%,transparent);color:#6366f1;border-color:color-mix(in srgb,#6366f1 35%,transparent)">
+          <i class="fas fa-user-minus"></i> Human Resources / People Analytics
+        </div>
+        <h2 class="case-title">Case Study: Employee Attrition Analysis</h2>
+        <p class="case-desc">
+          This real-world industry scenario is the backbone of today's session.
+          Every concept taught and every lab exercise is anchored to this problem —
+          ensuring that learning is immediately applicable, not abstract.
+          Students work through this case progressively across all six session blocks,
+          and the final solution becomes part of their GitHub portfolio deliverable.
+        </p>
+      </div>
+
+    </div><!-- /left-col -->
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- Deliverable -->
+      <div class="s-card">
+        <div class="s-card-title" style="color:#6366f1"><i class="fas fa-box-open"></i> Today's Deliverable</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:12px;color:#fff">Full EDA Report</div>
+        <div class="deliverable-list">
+          <div class="dl-item"><i class="fas fa-check-circle"></i><span>Dataset profiling: shape, types, missing-value map</span></div><div class="dl-item"><i class="fas fa-check-circle"></i><span>Univariate analysis: all numerical & categorical columns</span></div><div class="dl-item"><i class="fas fa-check-circle"></i><span>Bivariate / multivariate: correlation heatmap, attrition drivers</span></div><div class="dl-item"><i class="fas fa-check-circle"></i><span>10+ annotated visualisations (histograms, box plots, violin, pair plot)</span></div><div class="dl-item"><i class="fas fa-check-circle"></i><span>Written insight narrative: top 3 attrition risk factors</span></div>
+        </div>
+      </div>
+
+      <!-- Tools -->
+      <div class="s-card">
+        <div class="s-card-title" style="color:#6366f1"><i class="fas fa-tools"></i> Tools & Environment</div>
+        <div class="tools-grid">
+          <span class="tool-pill"><i class="fas fa-tools"></i>Python 3.10+</span><span class="tool-pill"><i class="fas fa-tools"></i>Pandas</span><span class="tool-pill"><i class="fas fa-tools"></i>Matplotlib</span><span class="tool-pill"><i class="fas fa-tools"></i>Seaborn</span><span class="tool-pill"><i class="fas fa-tools"></i>Jupyter Notebook</span>
+        </div>
+      </div>
+
+      <!-- Assessment -->
+      <div class="s-card">
+        <div class="s-card-title" style="color:#6366f1"><i class="fas fa-clipboard-check"></i> Assessment Method</div>
+        <div class="assessment-box" style="background:color-mix(in srgb,#6366f1 8%,transparent);border-color:color-mix(in srgb,#6366f1 30%,transparent);color:#e2e8f0">
+          EDA report graded on completeness + insight quality + visualisation clarity
+        </div>
+      </div>
+
+      <!-- Placement Skills -->
+      <div class="s-card">
+        <div class="s-card-title" style="color:#6366f1"><i class="fas fa-briefcase"></i> Placement Focus Skills</div>
+        <div class="ps-list">
+          <div class="ps-item"><i class="fas fa-check" style="color:#6366f1"></i><span>Statistics — tested in every DS/analyst technical interview</span></div><div class="ps-item"><i class="fas fa-check" style="color:#6366f1"></i><span>EDA report — required deliverable in 80% of DS take-home tests</span></div><div class="ps-item"><i class="fas fa-check" style="color:#6366f1"></i><span>Seaborn / Matplotlib proficiency — expected in data analyst roles</span></div><div class="ps-item"><i class="fas fa-check" style="color:#6366f1"></i><span>Storytelling with data — key differentiator at MNC interviews</span></div>
+        </div>
+      </div>
+
+      <!-- PO Badges -->
+      <div class="s-card">
+        <div class="s-card-title" style="color:#10b981"><i class="fas fa-medal"></i> Program Outcomes Unlocked</div>
+        <div class="po-list">
+          <div class="po-item"><i class="fas fa-medal"></i>PO1 — Python</div><div class="po-item"><i class="fas fa-medal"></i>PO3 — Statistics & EDA Mastery</div>
+        </div>
+      <!-- Quick Actions -->
+      <div class="quick-actions-card">
+        <h5><i class="fas fa-bolt" style="color:#f59e0b"></i> Learning Tools</h5>
+        <a href="quiz.html" class="qa-btn qa-quiz"><i class="fas fa-list-check"></i> Take Assessment Quiz</a>
+        <a href="progress.html" class="qa-btn qa-prog"><i class="fas fa-chart-line"></i> View Progress Dashboard</a>
+      </div>
+
+      <!-- Next Day -->
+      
+        <div class="next-day-card">
+          <h5>Next: Day 4</h5>
+          <p>Data Visualisation & Power BI</p>
+          <a href="day4.html" class="btn-block"><i class="fas fa-arrow-right"></i> Continue to Day 4</a>
+        </div>
+
+    </div><!-- /sidebar -->
+
+  </div><!-- /day-main -->
+</div><!-- /container -->
+
+
+<footer style="border-top:1px solid rgba(255,255,255,0.08);padding:28px 24px;text-align:center;background:rgba(17,17,24,0.95);margin-top:40px">
+  <div style="max-width:1200px;margin:0 auto">
+    <p style="font-size:13px;color:#94a3b8">&copy; 2026 Sharda University &middot; 60-Hour AI/DS/GenAI Placement Accelerator LMS &middot; All Rights Reserved</p>
+    <p style="margin-top:8px;font-size:12px;color:rgba(148,163,184,0.85)">
+      <i class="fas fa-code" style="color:#6366f1;margin-right:4px"></i> This theme developed and managed by <strong style="color:#e2e8f0">Prof. Anjit Raja R</strong> @ Copyrighted 2026
+    </p>
+  </div>
+</footer>
+
+<script src="day3-topics.js"></script>
+<script>
+(function() {
+  function tryWire() {
+    if (typeof window.DAY3_TOPICS === 'undefined') { setTimeout(tryWire, 50); return; }
+    window.DAY1_TOPICS = window.DAY3_TOPICS;
+    var script = document.createElement('script');
+    script.src = 'topic-panel.js';
+    document.body.appendChild(script);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', tryWire); } else { tryWire(); }
+})();
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

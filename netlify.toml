@@ -1,0 +1,42 @@
+# Netlify Configuration — Sharda University LMS
+
+[build]
+  publish = "."        # Publish the root folder (no build step needed)
+  command = ""         # No build command for pure static site
+
+# Custom headers for performance, caching, and security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Security Headers
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+    # CORS (for JS modules & font loading)
+    Access-Control-Allow-Origin = "*"
+
+# Long cache for static assets (CSS, JS, fonts)
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# HTML — short cache so updates reflect quickly
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# 404 fallback — redirect to homepage
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404

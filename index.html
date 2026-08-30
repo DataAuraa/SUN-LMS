@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sharda University — AI/DS/GenAI Placement Accelerator LMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div class="brand-text">
+        <span class="brand-name">Sharda University</span>
+        <span class="brand-sub">AI / DS / GenAI Accelerator LMS</span>
+      </div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#curriculum" class="nav-link">Curriculum</a></li>
+      <li><a href="quiz.html" class="nav-link"><i class="fas fa-list-check" style="color:var(--yellow);margin-right:4px"></i> Quiz</a></li>
+      <li><a href="progress.html" class="nav-link"><i class="fas fa-chart-line" style="color:var(--green);margin-right:4px"></i> Progress</a></li>
+      <li><a href="#session" class="nav-link">Live Session</a></li>
+      <li><a href="#assessment" class="nav-link">Assessment</a></li>
+      <li><a href="#placement" class="nav-link">Placement</a></li>
+      <li><a href="#analytics" class="nav-link">Analytics</a></li>
+      <li><a href="#tech" class="nav-link">Platform</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="openModal('loginModal')">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </button>
+      <div class="live-badge"><span class="pulse-dot"></span>LIVE</div>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+
+<!-- ENROLLMENT BANNER -->
+<div class="enrollment-banner">
+  <div class="eb-inner">
+    <div class="eb-icon"><i class="fas fa-door-open"></i></div>
+    <div class="eb-text">
+      <strong>Enrollment is Now Open!</strong>
+      <span>Training has not started yet &mdash; 0 students enrolled &mdash; Be the first to join the 60-Hour AI/DS/GenAI Placement Accelerator</span>
+    </div>
+    <button class="btn btn-primary" onclick="openAuthModal('enroll')">
+      <i class="fas fa-user-plus"></i> Enroll Now
+    </button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-glow g1"></div>
+    <div class="hero-glow g2"></div>
+    <div class="hero-glow g3"></div>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-rocket"></i> 60-Hour Intensive Placement Bootcamp</div>
+      <h1 class="hero-title">
+        Industry-Oriented<br />
+        <span class="gradient-text">AI / DS / GenAI</span><br />
+        Placement Accelerator
+      </h1>
+      <p class="hero-desc">
+        Transform from <strong>Student &rarr; Practitioner &rarr; Project Builder &rarr; Interview-Ready Candidate</strong>
+        in 60 hours. Real-time LMS with live coding, AI-powered assessments, and placement-focused curriculum.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="stat-num">60</span><span class="stat-label">Hours</span></div>
+        <div class="stat-div"></div>
+        <div class="hero-stat"><span class="stat-num">12</span><span class="stat-label">Days</span></div>
+        <div class="stat-div"></div>
+        <div class="hero-stat"><span class="stat-num">8+</span><span class="stat-label">Outputs</span></div>
+        <div class="stat-div"></div>
+        <div class="hero-stat"><span class="stat-num">4</span><span class="stat-label">Phases</span></div>
+      </div>
+      <div class="hero-cta">
+        <a href="day1.html" class="btn btn-primary btn-lg" style="text-decoration:none">
+          <i class="fas fa-play-circle"></i> Start Learning (Day 1)
+        </a>
+        <a href="quiz.html" class="btn btn-outline btn-lg" style="text-decoration:none">
+          <i class="fas fa-list-check"></i> Take Assessment Quiz
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="dashboard-card floating">
+        <div class="dc-header">
+          <span class="dc-dot green"></span><span class="dc-dot yellow"></span><span class="dc-dot red"></span>
+          <span class="dc-title">Live — Day 6: Machine Learning I</span>
+        </div>
+        <div class="dc-body">
+          <div class="sbm-list">
+            <div class="sbm pending"><i class="fas fa-clock"></i>Problem Brief<span>20m</span></div>
+            <div class="sbm pending"><i class="fas fa-clock"></i>Concept Explain<span>60m</span></div>
+            <div class="sbm pending"><i class="fas fa-clock"></i>Live Coding<span>60m</span></div>
+            <div class="sbm pending"><i class="fas fa-clock"></i>Hands-on Lab<span>90m</span></div>
+            <div class="sbm pending"><i class="fas fa-clock"></i>Case Study<span>40m</span></div>
+            <div class="sbm pending"><i class="fas fa-clock"></i>Assessment<span>30m</span></div>
+          </div>
+          <div class="code-preview">
+            <span><span class="kw">#</span> <span class="str">Training not yet started</span></span>
+            <span><span class="kw">#</span> Enrollment is <span class="num">open</span></span>
+            <span>&nbsp;</span>
+            <span>cohort.students_enrolled = <span class="num">0</span></span>
+            <span>cohort.sessions_completed = <span class="num">0</span></span>
+            <span class="cursor-line">&#x2588;</span>
+          </div>
+        </div>
+      </div>
+      <div class="mini-cards">
+        <div class="mini-card mc-green"><i class="fas fa-users"></i><div><strong>0</strong><span>Enrolled</span></div></div>
+        <div class="mini-card mc-blue"><i class="fas fa-code"></i><div><strong>0</strong><span>Submissions</span></div></div>
+        <div class="mini-card mc-purple"><i class="fas fa-star"></i><div><strong>N/A</strong><span>Avg Score</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING MODEL -->
+<section class="section section-dark" id="model">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Training DNA</span>
+      <h2 class="section-title">Learning <span class="gradient-text">Philosophy &amp; Model</span></h2>
+      <p class="section-desc">Every session engineered around a proven 7-step pedagogy that maximises employability outcomes.</p>
+    </div>
+    <div class="philosophy-flow">
+      <div class="pf-step" style="--c:#6366f1"><div class="pf-icon"><i class="fas fa-brain"></i></div><span>Learn</span></div>
+      <i class="fas fa-chevron-right pf-arrow"></i>
+      <div class="pf-step" style="--c:#8b5cf6"><div class="pf-icon"><i class="fas fa-eye"></i></div><span>Demonstrate</span></div>
+      <i class="fas fa-chevron-right pf-arrow"></i>
+      <div class="pf-step" style="--c:#06b6d4"><div class="pf-icon"><i class="fas fa-hands"></i></div><span>Practice</span></div>
+      <i class="fas fa-chevron-right pf-arrow"></i>
+      <div class="pf-step" style="--c:#10b981"><div class="pf-icon"><i class="fas fa-puzzle-piece"></i></div><span>Solve</span></div>
+      <i class="fas fa-chevron-right pf-arrow"></i>
+      <div class="pf-step" style="--c:#f59e0b"><div class="pf-icon"><i class="fas fa-hammer"></i></div><span>Build</span></div>
+      <i class="fas fa-chevron-right pf-arrow"></i>
+      <div class="pf-step" style="--c:#ef4444"><div class="pf-icon"><i class="fas fa-chart-bar"></i></div><span>Assess</span></div>
+      <i class="fas fa-chevron-right pf-arrow"></i>
+      <div class="pf-step" style="--c:#ec4899"><div class="pf-icon"><i class="fas fa-star"></i></div><span>Present</span></div>
+    </div>
+    <div class="model-cards">
+      <div class="model-card"><div class="mc-pct" style="--col:#6366f1">20%</div><h4>Concept</h4><p>Structured technical explanation with real-world anchoring</p></div>
+      <div class="model-card"><div class="mc-pct" style="--col:#8b5cf6">30%</div><h4>Live Demo</h4><p>Expert trainer coding live, broadcast to every student in real-time</p></div>
+      <div class="model-card"><div class="mc-pct" style="--col:#06b6d4">35%</div><h4>Hands-on Lab</h4><p>Sandboxed in-browser coding with real industry datasets</p></div>
+      <div class="model-card"><div class="mc-pct" style="--col:#10b981">15%</div><h4>Assessment</h4><p>Real-time scoring with instant feedback and action items</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12-DAY CURRICULUM -->
+<section class="section" id="curriculum">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Full Curriculum</span>
+      <h2 class="section-title">The <span class="gradient-text">12-Day</span> Journey</h2>
+      <p class="section-desc">From Python foundations to GenAI deployment — each day is a structured module with deliverables, tools, and placement outcomes.</p>
+    </div>
+    <div class="phase-tabs" id="phaseTabs">
+      <button class="phase-tab active" data-phase="all">All Days</button>
+      <button class="phase-tab" data-phase="I">Phase I &mdash; Foundation</button>
+      <button class="phase-tab" data-phase="II">Phase II &mdash; ML &amp; AI</button>
+      <button class="phase-tab" data-phase="III">Phase III &mdash; GenAI</button>
+      <button class="phase-tab" data-phase="IV">Phase IV &mdash; Capstone</button>
+    </div>
+    <div class="curriculum-grid" id="curriculumGrid"></div>
+  </div>
+</section>
+
+<!-- LIVE SESSION ROOM -->
+<section class="section section-dark" id="session">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Live Session Room</span>
+      <h2 class="section-title">Real-Time <span class="gradient-text">Classroom Experience</span></h2>
+      <p class="section-desc">The 5-hour daily session is structured into 6 timed blocks — each visible as a live progress rail for both trainer and student.</p>
+    </div>
+    <div class="session-layout">
+      <div class="session-rail-card">
+        <div class="srl-header">
+          <div>
+            <h3>No Active Session &mdash; Training Not Started</h3>
+            <p>Enrollment is open &nbsp;&bull;&nbsp; <strong>Sessions begin on Day 1</strong></p>
+          </div>
+          <div class="srl-timer"><i class="fas fa-clock"></i><span id="sessionTimer">00:00:00</span></div>
+        </div>
+        <div class="session-rail">
+          <div class="rail-block rb-pending">
+            <div class="rb-meta"><span class="rb-num">01</span><div><strong>Industry Problem Brief</strong><span>20 min &bull; 7%</span></div></div>
+            <div class="rb-output">Problem understanding + questions</div>
+            <div class="rb-bar-wrap"><div class="rb-bar" style="width:0%"></div></div>
+            <span class="rb-status s-pending"><i class="fas fa-lock"></i> Not Started</span>
+          </div>
+          <div class="rail-block rb-pending">
+            <div class="rb-meta"><span class="rb-num">02</span><div><strong>Concept &amp; Technical Explanation</strong><span>60 min &bull; 20%</span></div></div>
+            <div class="rb-output">Structured notes + concept map</div>
+            <div class="rb-bar-wrap"><div class="rb-bar" style="width:0%"></div></div>
+            <span class="rb-status s-pending"><i class="fas fa-lock"></i> Not Started</span>
+          </div>
+          <div class="rail-block rb-pending">
+            <div class="rb-meta"><span class="rb-num">03</span><div><strong>Live Coding / Expert Demonstration</strong><span>60 min &bull; 20%</span></div></div>
+            <div class="rb-output">Working reference notebook / code</div>
+            <div class="rb-bar-wrap"><div class="rb-bar" style="width:0%" id="activeBar"></div></div>
+            <span class="rb-status s-pending"><i class="fas fa-lock"></i> Not Started</span>
+          </div>
+          <div class="rail-block rb-pending">
+            <div class="rb-meta"><span class="rb-num">04</span><div><strong>Guided Hands-on Lab</strong><span>90 min &bull; 30%</span></div></div>
+            <div class="rb-output">Working lab solution</div>
+            <div class="rb-bar-wrap"><div class="rb-bar" style="width:0%"></div></div>
+            <span class="rb-status s-pending"><i class="fas fa-lock"></i> Upcoming</span>
+          </div>
+          <div class="rail-block rb-pending">
+            <div class="rb-meta"><span class="rb-num">05</span><div><strong>Case Study / Challenge</strong><span>40 min &bull; 13%</span></div></div>
+            <div class="rb-output">Case-study solution</div>
+            <div class="rb-bar-wrap"><div class="rb-bar" style="width:0%"></div></div>
+            <span class="rb-status s-pending"><i class="fas fa-lock"></i> Upcoming</span>
+          </div>
+          <div class="rail-block rb-pending">
+            <div class="rb-meta"><span class="rb-num">06</span><div><strong>Assessment &amp; Review</strong><span>30 min &bull; 10%</span></div></div>
+            <div class="rb-output">Score + feedback + action item</div>
+            <div class="rb-bar-wrap"><div class="rb-bar" style="width:0%"></div></div>
+            <span class="rb-status s-pending"><i class="fas fa-lock"></i> Upcoming</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-sidebar">
+        <div class="ss-card">
+          <h4><i class="fas fa-users"></i> Live Attendance</h4>
+          <div class="att-ring-wrap">
+            <canvas id="attendanceChart" width="130" height="130"></canvas>
+            <div class="att-center"><strong>0</strong><span>/ 0</span></div>
+          </div>
+          <p class="att-sub">Enrollment open &bull; <span style="color:#94a3b8">Awaiting students</span></p>
+        </div>
+        <div class="ss-card">
+          <h4><i class="fas fa-trophy"></i> Live Leaderboard</h4>
+          <div class="empty-state">
+            <i class="fas fa-user-clock"></i>
+            <p>No students enrolled yet</p>
+            <span>Leaderboard activates on Day 1</span>
+          </div>
+        </div>
+        <div class="ss-card">
+          <h4><i class="fas fa-bell"></i> Alerts</h4>
+          <div class="alert-list">
+            <div class="al-item al-info"><i class="fas fa-door-open"></i>Enrollment is now open</div>
+            <div class="al-item al-info"><i class="fas fa-info-circle"></i>0 students registered so far</div>
+            <div class="al-item al-warn"><i class="fas fa-clock"></i>Training not yet started</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSESSMENT -->
+<section class="section" id="assessment">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Assessment &amp; Grading</span>
+      <h2 class="section-title">Weighted <span class="gradient-text">Grading Engine</span></h2>
+      <p class="section-desc">Every assessment component precisely weighted to reflect real industry hiring criteria &mdash; total 100%.</p>
+    </div>
+    <div class="assessment-layout">
+      <div class="assessment-weights">
+        <h3>Grade Weightage Breakdown</h3>
+        <div class="weight-bars">
+          <div class="wb-row"><span class="wb-label">Capstone Project</span><div class="wb-track"><div class="wb-fill" style="width:25%;background:#6366f1"></div></div><span class="wb-pct">25%</span></div>
+          <div class="wb-row"><span class="wb-label">Technical Interview</span><div class="wb-track"><div class="wb-fill" style="width:15%;background:#8b5cf6"></div></div><span class="wb-pct">15%</span></div>
+          <div class="wb-row"><span class="wb-label">Daily Coding</span><div class="wb-track"><div class="wb-fill" style="width:15%;background:#06b6d4"></div></div><span class="wb-pct">15%</span></div>
+          <div class="wb-row"><span class="wb-label">Daily Case Studies</span><div class="wb-track"><div class="wb-fill" style="width:15%;background:#10b981"></div></div><span class="wb-pct">15%</span></div>
+          <div class="wb-row"><span class="wb-label">GitHub Portfolio</span><div class="wb-track"><div class="wb-fill" style="width:10%;background:#f59e0b"></div></div><span class="wb-pct">10%</span></div>
+          <div class="wb-row"><span class="wb-label">Technical Quizzes</span><div class="wb-track"><div class="wb-fill" style="width:10%;background:#ef4444"></div></div><span class="wb-pct">10%</span></div>
+          <div class="wb-row"><span class="wb-label">SQL / ML Challenges</span><div class="wb-track"><div class="wb-fill" style="width:10%;background:#ec4899"></div></div><span class="wb-pct">10%</span></div>
+        </div>
+      </div>
+      <div class="capstone-rubric">
+        <h3>Capstone Rubric &mdash; 100 Marks</h3>
+        <div class="rubric-grid">
+          <div class="rub-item"><span class="rm" style="color:#6366f1">20</span><span>Technical Implementation</span></div>
+          <div class="rub-item"><span class="rm" style="color:#8b5cf6">15</span><span>ML / AI Quality</span></div>
+          <div class="rub-item"><span class="rm" style="color:#06b6d4">15</span><span>GenAI / RAG Integration</span></div>
+          <div class="rub-item"><span class="rm" style="color:#10b981">10</span><span>Problem Definition</span></div>
+          <div class="rub-item"><span class="rm" style="color:#f59e0b">10</span><span>Data Understanding</span></div>
+          <div class="rub-item"><span class="rm" style="color:#ef4444">10</span><span>Dashboard / UI</span></div>
+          <div class="rub-item"><span class="rm" style="color:#ec4899">5</span><span>Innovation</span></div>
+          <div class="rub-item"><span class="rm" style="color:#a78bfa">5</span><span>Business Impact</span></div>
+          <div class="rub-item"><span class="rm" style="color:#34d399">5</span><span>GitHub / Docs</span></div>
+          <div class="rub-item"><span class="rm" style="color:#fbbf24">5</span><span>Presentation</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="prepost-section">
+      <h3>Pre / Post Assessment &mdash; Learning Gain Tracker</h3>
+      <div class="prepost-grid">
+        <div class="pp-domain">
+          <span class="pp-label">Programming &mdash; Python <small>(max 20)</small></span>
+          <div class="pp-rows">
+            <div class="pp-row"><span>Pre</span><div class="pp-track"><div class="pp-fill pre-fill" style="width:0%"></div></div><span>9</span></div>
+            <div class="pp-row"><span>Post</span><div class="pp-track"><div class="pp-fill post-fill" style="width:0%"></div></div><span>17</span></div>
+          </div>
+          <span class="gain-badge" style="background:rgba(148,163,184,0.1);border-color:rgba(148,163,184,0.3);color:#94a3b8">No data yet</span>
+        </div>
+        <div class="pp-domain">
+          <span class="pp-label">SQL <small>(max 15)</small></span>
+          <div class="pp-rows">
+            <div class="pp-row"><span>Pre</span><div class="pp-track"><div class="pp-fill pre-fill" style="width:0%"></div></div><span>5</span></div>
+            <div class="pp-row"><span>Post</span><div class="pp-track"><div class="pp-fill post-fill" style="width:0%"></div></div><span>13</span></div>
+          </div>
+          <span class="gain-badge" style="background:rgba(148,163,184,0.1);border-color:rgba(148,163,184,0.3);color:#94a3b8">No data yet</span>
+        </div>
+        <div class="pp-domain">
+          <span class="pp-label">AI / ML <small>(max 15)</small></span>
+          <div class="pp-rows">
+            <div class="pp-row"><span>Pre</span><div class="pp-track"><div class="pp-fill pre-fill" style="width:0%"></div></div><span>3</span></div>
+            <div class="pp-row"><span>Post</span><div class="pp-track"><div class="pp-fill post-fill" style="width:0%"></div></div><span>12</span></div>
+          </div>
+          <span class="gain-badge" style="background:rgba(148,163,184,0.1);border-color:rgba(148,163,184,0.3);color:#94a3b8">No data yet</span>
+        </div>
+        <div class="pp-domain">
+          <span class="pp-label">GenAI / LLM <small>(max 15)</small></span>
+          <div class="pp-rows">
+            <div class="pp-row"><span>Pre</span><div class="pp-track"><div class="pp-fill pre-fill" style="width:0%"></div></div><span>2</span></div>
+            <div class="pp-row"><span>Post</span><div class="pp-track"><div class="pp-fill post-fill" style="width:0%"></div></div><span>11</span></div>
+          </div>
+          <span class="gain-badge" style="background:rgba(148,163,184,0.1);border-color:rgba(148,163,184,0.3);color:#94a3b8">No data yet</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACEMENT BOOTCAMP -->
+<section class="section section-dark" id="placement">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Day 12 &mdash; Placement Bootcamp</span>
+      <h2 class="section-title">Placement <span class="gradient-text">Readiness Module</span></h2>
+      <p class="section-desc">Day 12 transforms the cohort into job-ready candidates through a structured, fully evaluated placement simulation.</p>
+    </div>
+    <div class="placement-timeline">
+      <div class="pt-item">
+        <div class="pt-icon" style="background:#6366f1"><i class="fas fa-chalkboard"></i></div>
+        <div class="pt-content">
+          <h4>Capstone Presentation</h4>
+          <p>20 min/team: 7-min pitch + 5-min demo + 5-min Q&amp;A + 3-min business impact</p>
+          <div class="pt-tags"><span>Team Scored</span><span>Live Panel</span></div>
+        </div>
+      </div>
+      <div class="pt-item">
+        <div class="pt-icon" style="background:#8b5cf6"><i class="fas fa-file-alt"></i></div>
+        <div class="pt-content">
+          <h4>Resume Review</h4>
+          <p>Auto-generated portfolio draft from completed deliverables, GitHub commits &amp; skill matrix</p>
+          <div class="pt-tags"><span>AI-Assisted</span><span>PDF Export</span></div>
+        </div>
+      </div>
+      <div class="pt-item">
+        <div class="pt-icon" style="background:#06b6d4"><i class="fab fa-github"></i></div>
+        <div class="pt-content">
+          <h4>GitHub Portfolio Review</h4>
+          <p>Linked repos, commit history, README quality, and project documentation evaluated</p>
+          <div class="pt-tags"><span>Repo Score</span><span>Commit History</span></div>
+        </div>
+      </div>
+      <div class="pt-item">
+        <div class="pt-icon" style="background:#10b981"><i class="fas fa-microphone-alt"></i></div>
+        <div class="pt-content">
+          <h4>Technical Mock Interview</h4>
+          <p>30&ndash;45 min/student &mdash; technical depth, communication, and problem-solving evaluated</p>
+          <div class="pt-tags"><span>Individual</span><span>30&ndash;45 min</span></div>
+        </div>
+      </div>
+      <div class="pt-item">
+        <div class="pt-icon" style="background:#f59e0b"><i class="fas fa-comments"></i></div>
+        <div class="pt-content">
+          <h4>Communication Drill</h4>
+          <p>Structured articulation drill &mdash; explain a project, an algorithm, and a business insight clearly</p>
+          <div class="pt-tags"><span>Rubric-Scored</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="capstone-domains">
+      <h3>Capstone Domain Options &mdash; 8 Industry Verticals</h3>
+      <div class="domains-grid">
+        <div class="domain-card" style="--dc:#6366f1"><i class="fas fa-shopping-cart"></i><span>Retail Analytics</span></div>
+        <div class="domain-card" style="--dc:#8b5cf6"><i class="fas fa-graduation-cap"></i><span>Student Performance</span></div>
+        <div class="domain-card" style="--dc:#06b6d4"><i class="fas fa-university"></i><span>Banking &amp; Fraud</span></div>
+        <div class="domain-card" style="--dc:#10b981"><i class="fas fa-users-cog"></i><span>HR Attrition Intel</span></div>
+        <div class="domain-card" style="--dc:#f59e0b"><i class="fas fa-store"></i><span>E-Commerce Churn</span></div>
+        <div class="domain-card" style="--dc:#ef4444"><i class="fas fa-seedling"></i><span>Smart Agriculture</span></div>
+        <div class="domain-card" style="--dc:#ec4899"><i class="fas fa-robot"></i><span>RAG Knowledge Asst.</span></div>
+        <div class="domain-card" style="--dc:#a78bfa"><i class="fas fa-headset"></i><span>AI Support Asst.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYTICS / SKILL MATRIX -->
+<section class="section" id="analytics">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Student Analytics</span>
+      <h2 class="section-title">Skill Matrix &amp; <span class="gradient-text">Program Outcomes</span></h2>
+      <p class="section-desc">Live 0&ndash;4 competency radar per student, rolling up to PO1&ndash;PO12 badge completion and placement readiness.</p>
+    </div>
+    <div class="analytics-layout">
+      <div class="skill-matrix-card">
+        <h3>Student Skill Radar</h3>
+        <canvas id="radarChart" width="380" height="340"></canvas>
+        <p class="radar-legend">4 = Industry Ready &nbsp;&bull;&nbsp; 3 = Good &nbsp;&bull;&nbsp; 2 = Developing &nbsp;&bull;&nbsp; 1 = Foundation Required &nbsp;&bull;&nbsp; 0 = Not Demonstrated</p>
+      </div>
+      <div class="outcomes-panel">
+        <h3>Program Outcome Badges (PO1&ndash;PO12)</h3>
+        <div class="po-grid">
+          <div class="po-badge locked"><i class="fas fa-lock"></i><span>PO1 Python</span></div>
+          <div class="po-badge locked"><i class="fas fa-lock"></i><span>PO2 NumPy/Pandas</span></div>
+          <div class="po-badge locked"><i class="fas fa-lock"></i><span>PO3 Statistics/EDA</span></div>
+          <div class="po-badge locked"><i class="fas fa-lock"></i><span>PO4 Power BI</span></div>
+          <div class="po-badge locked"><i class="fas fa-lock"></i><span>PO5 SQL</span></div>
+          <div class="po-badge locked"><i class="fas fa-lock"></i><span>PO6 ML Models</span></div>
+          <div class="po-badge locked"><i class="fas fa-lock"></i><span>PO7 NLP/Deep Learning</span></div>
+          <div class="po-badge locked"><i class="fas fa-lock"></i><span>PO8 GenAI/LLM</span></div>
+          <div class="po-badge locked"><i class="fas fa-lock"></i><span>PO9 RAG Systems</span></div>
+          <div class="po-badge locked"><i class="fas fa-lock"></i><span>PO10 Capstone</span></div>
+          <div class="po-badge locked"><i class="fas fa-lock"></i><span>PO11 Portfolio</span></div>
+          <div class="po-badge locked"><i class="fas fa-lock"></i><span>PO12 Interview Ready</span></div>
+        </div>
+        <table class="skill-table">
+          <thead><tr><th>Competency</th><th>Rating</th><th>Status</th></tr></thead>
+          <tbody id="skillTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="section section-dark" id="tech">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Platform Architecture</span>
+      <h2 class="section-title">Enterprise-Grade <span class="gradient-text">Tech Stack</span></h2>
+      <p class="section-desc">Production-ready infrastructure designed for 60&ndash;100 concurrent students with zero session-state lag and full code sandbox isolation.</p>
+    </div>
+    <div class="tech-grid">
+      <a href="tech-stack.html#frontend" class="tech-card" title="Explore Frontend Architecture">
+        <div class="tc-icon" style="background:rgba(99,102,241,0.15)"><i class="fab fa-react" style="color:#6366f1"></i></div>
+        <h4>Frontend Layer <i class="fas fa-arrow-up-right-from-square" style="font-size:12px;color:var(--muted)"></i></h4>
+        <p>React + Next.js + TypeScript, Tailwind CSS, shadcn/ui, Recharts &amp; D3 for live skill matrix radar visualisations.</p>
+        <div class="tc-tags">
+          <span class="tc-tag">React 18</span>
+          <span class="tc-tag">Next.js 14</span>
+          <span class="tc-tag">TypeScript</span>
+          <span class="tc-tag">Tailwind</span>
+        </div>
+        <div class="tc-cta">Explore Architecture <i class="fas fa-arrow-right"></i></div>
+      </a>
+
+      <a href="tech-stack.html#backend" class="tech-card" title="Explore Backend Engine">
+        <div class="tc-icon" style="background:rgba(16,185,129,0.15)"><i class="fas fa-server" style="color:#10b981"></i></div>
+        <h4>Backend API Engine <i class="fas fa-arrow-up-right-from-square" style="font-size:12px;color:var(--muted)"></i></h4>
+        <p>FastAPI (Python 3.11) with ASGI async workers &mdash; perfectly aligned with the AI/ML notebook execution pipeline.</p>
+        <div class="tc-tags">
+          <span class="tc-tag">FastAPI</span>
+          <span class="tc-tag">Python 3.11</span>
+          <span class="tc-tag">Pydantic v2</span>
+          <span class="tc-tag">Celery</span>
+        </div>
+        <div class="tc-cta">Explore Architecture <i class="fas fa-arrow-right"></i></div>
+      </a>
+
+      <a href="tech-stack.html#realtime" class="tech-card" title="Explore Real-Time Streaming">
+        <div class="tc-icon" style="background:rgba(6,182,212,0.15)"><i class="fas fa-bolt" style="color:#06b6d4"></i></div>
+        <h4>Real-Time Layer <i class="fas fa-arrow-up-right-from-square" style="font-size:12px;color:var(--muted)"></i></h4>
+        <p>WebSockets (Socket.IO) + Redis pub/sub &mdash; live session broadcast to 100+ students in &lt;45ms with zero lag.</p>
+        <div class="tc-tags">
+          <span class="tc-tag">Socket.IO</span>
+          <span class="tc-tag">Redis PubSub</span>
+          <span class="tc-tag">&lt; 45ms Latency</span>
+        </div>
+        <div class="tc-cta">Explore Architecture <i class="fas fa-arrow-right"></i></div>
+      </a>
+
+      <a href="tech-stack.html#sandbox" class="tech-card" title="Explore Code Sandbox Runner">
+        <div class="tc-icon" style="background:rgba(139,92,246,0.15)"><i class="fas fa-terminal" style="color:#8b5cf6"></i></div>
+        <h4>Code Sandbox <i class="fas fa-arrow-up-right-from-square" style="font-size:12px;color:var(--muted)"></i></h4>
+        <p>Docker-isolated runner (Judge0 / Piston engine) &mdash; resource-capped, memory-isolated, multi-language sandbox.</p>
+        <div class="tc-tags">
+          <span class="tc-tag">Docker</span>
+          <span class="tc-tag">Judge0</span>
+          <span class="tc-tag">512MB Capped</span>
+          <span class="tc-tag">Isolated</span>
+        </div>
+        <div class="tc-cta">Explore Architecture <i class="fas fa-arrow-right"></i></div>
+      </a>
+
+      <a href="tech-stack.html#database" class="tech-card" title="Explore Database & Vector Store">
+        <div class="tc-icon" style="background:rgba(245,158,11,0.15)"><i class="fas fa-database" style="color:#f59e0b"></i></div>
+        <h4>Database &amp; Vector Store <i class="fas fa-arrow-up-right-from-square" style="font-size:12px;color:var(--muted)"></i></h4>
+        <p>PostgreSQL 16 + pgvector for RAG; S3-compatible object storage for datasets, notebooks &amp; portfolio repositories.</p>
+        <div class="tc-tags">
+          <span class="tc-tag">PostgreSQL 16</span>
+          <span class="tc-tag">pgvector</span>
+          <span class="tc-tag">AWS S3</span>
+          <span class="tc-tag">HNSW Index</span>
+        </div>
+        <div class="tc-cta">Explore Architecture <i class="fas fa-arrow-right"></i></div>
+      </a>
+
+      <a href="tech-stack.html#ai" class="tech-card" title="Explore AI / GenAI Foundation">
+        <div class="tc-icon" style="background:rgba(236,72,153,0.15)"><i class="fas fa-brain" style="color:#ec4899"></i></div>
+        <h4>AI / GenAI Layer <i class="fas fa-arrow-up-right-from-square" style="font-size:12px;color:var(--muted)"></i></h4>
+        <p>Pluggable LLM API (Claude 3.5 / GPT-4o), LangChain / LlamaIndex, pgvector RAG, and automated rubric grading.</p>
+        <div class="tc-tags">
+          <span class="tc-tag">Claude 3.5</span>
+          <span class="tc-tag">GPT-4o</span>
+          <span class="tc-tag">LangChain</span>
+          <span class="tc-tag">RAG Engine</span>
+        </div>
+        <div class="tc-cta">Explore Architecture <i class="fas fa-arrow-right"></i></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section class="section" id="roles">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Role-Based Access</span>
+      <h2 class="section-title">Four <span class="gradient-text">Portal Roles</span></h2>
+      <p class="section-desc">Each role has a distinct dashboard and permission scope &mdash; SSO-ready, RBAC-enforced, WCAG 2.1 AA compliant.</p>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card">
+        <div class="role-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"><i class="fas fa-crown"></i></div>
+        <h4>Super Admin</h4>
+        <ul>
+          <li><i class="fas fa-check"></i>Cohort creation &amp; management</li>
+          <li><i class="fas fa-check"></i>Program Command Center KPIs</li>
+          <li><i class="fas fa-check"></i>Governance checklist console</li>
+          <li><i class="fas fa-check"></i>Global analytics &amp; PDF/Excel exports</li>
+          <li><i class="fas fa-check"></i>User &amp; role management</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="role-icon" style="background:linear-gradient(135deg,#06b6d4,#0891b2)"><i class="fas fa-chalkboard-teacher"></i></div>
+        <h4>Trainer / Mentor</h4>
+        <ul>
+          <li><i class="fas fa-check"></i>Live session control console</li>
+          <li><i class="fas fa-check"></i>Advance / replay session blocks</li>
+          <li><i class="fas fa-check"></i>Live coding broadcast pane</li>
+          <li><i class="fas fa-check"></i>Attendance &amp; intervention alerts</li>
+          <li><i class="fas fa-check"></i>One-click grading queue</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="role-icon" style="background:linear-gradient(135deg,#10b981,#059669)"><i class="fas fa-user-graduate"></i></div>
+        <h4>Student</h4>
+        <ul>
+          <li><i class="fas fa-check"></i>Day-by-day curriculum view</li>
+          <li><i class="fas fa-check"></i>In-browser code execution lab</li>
+          <li><i class="fas fa-check"></i>Deliverable submission portal</li>
+          <li><i class="fas fa-check"></i>Skill matrix &amp; PO badge tracker</li>
+          <li><i class="fas fa-check"></i>Auto-generated portfolio / resume</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="role-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)"><i class="fas fa-briefcase"></i></div>
+        <h4>Placement Coordinator</h4>
+        <ul>
+          <li><i class="fas fa-check"></i>Placement bootcamp scheduling</li>
+          <li><i class="fas fa-check"></i>Mock interview score entry</li>
+          <li><i class="fas fa-check"></i>Resume &amp; portfolio review panel</li>
+          <li><i class="fas fa-check"></i>Post-assessment &amp; gain reports</li>
+          <li><i class="fas fa-check"></i>Employer-ready cohort report</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand" style="margin-bottom:16px">
+          <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="brand-text">
+            <span class="brand-name">SHARDA UNIVERSITY</span>
+            <span class="brand-sub">AI / DS / GenAI LMS Portal</span>
+          </div>
+        </div>
+        <p>The 60-Hour Industry-Oriented AI/DS/GenAI Placement Accelerator &mdash; a real-time, production-grade LMS faithfully operationalising every sheet of the source program workbook.</p>
+        <div class="footer-badges">
+          <span><i class="fas fa-shield-alt"></i>WCAG 2.1 AA</span>
+          <span><i class="fas fa-lock"></i>RBAC Secured</span>
+          <span><i class="fas fa-bolt"></i>Real-Time</span>
+          <span><i class="fas fa-mobile-alt"></i>Responsive</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h5>Modules</h5>
+        <ul>
+          <li><a href="#curriculum">12-Day Curriculum</a></li>
+          <li><a href="#session">Live Session Room</a></li>
+          <li><a href="#assessment">Assessment Engine</a></li>
+          <li><a href="#placement">Placement Bootcamp</a></li>
+          <li><a href="#analytics">Skill Matrix</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Platform Architecture</h5>
+        <ul>
+          <li><a href="tech-stack.html#sandbox">Code Sandbox Runner</a></li>
+          <li><a href="tech-stack.html#realtime">WebSocket Real-Time Layer</a></li>
+          <li><a href="tech-stack.html#database">PostgreSQL + pgvector Store</a></li>
+          <li><a href="tech-stack.html#ai">GenAI &amp; RAG Pipeline</a></li>
+          <li><a href="tech-stack.html#frontend">Frontend UI Architecture</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Roles</h5>
+        <ul>
+          <li><a href="#">Super Admin</a></li>
+          <li><a href="#">Trainer Console</a></li>
+          <li><a href="#">Student Portal</a></li>
+          <li><a href="#">Placement Coordinator</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Sharda University &middot; 60-Hour AI/DS/GenAI Placement Accelerator LMS &middot; All Rights Reserved</p>
+      <p style="margin-top:10px;font-size:12px;color:rgba(148,163,184,0.85)">
+        <i class="fas fa-code" style="color:#6366f1;margin-right:4px"></i> This theme developed and managed by <strong style="color:#e2e8f0">Prof. Anjit Raja R</strong> @ Copyrighted 2026
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- PROFESSIONAL AUTH & ENROLLMENT MODAL -->
+<div class="modal-overlay" id="authModal" onclick="closeAuthModal()">
+  <div class="modal auth-modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
+    
+    <div class="modal-header">
+      <div class="brand-icon" style="margin:0 auto 12px"><i class="fas fa-graduation-cap"></i></div>
+      <h2 id="authModalTitle">Welcome Back</h2>
+      <p id="authModalSubtitle">Sign in to access your SHARDA LMS Workspace</p>
+    </div>
+
+    <!-- Dual Mode Tabs: Sign In / Enrollment -->
+    <div class="auth-tabs">
+      <button class="auth-tab-btn active" id="tabBtnLogin" onclick="switchAuthTab('login')">
+        <i class="fas fa-sign-in-alt"></i> Sign In
+      </button>
+      <button class="auth-tab-btn" id="tabBtnEnroll" onclick="switchAuthTab('enroll')">
+        <i class="fas fa-user-plus"></i> Student Enrollment
+      </button>
+    </div>
+
+    <!-- TAB 1: LOGIN PANE -->
+    <div id="authPaneLogin">
+      <!-- Role Selector -->
+      <div class="role-selector" id="roleSelector">
+        <button class="rs-btn active" data-role="student" onclick="selectedRole='student';fillDemoAccount('student')"><i class="fas fa-user-graduate"></i> Student</button>
+        <button class="rs-btn" data-role="trainer" onclick="selectedRole='trainer';fillDemoAccount('trainer')"><i class="fas fa-chalkboard-teacher"></i> Trainer</button>
+        <button class="rs-btn" data-role="admin" onclick="selectedRole='admin';fillDemoAccount('admin')"><i class="fas fa-crown"></i> Admin</button>
+        <button class="rs-btn" data-role="placement" onclick="selectedRole='placement';fillDemoAccount('placement')"><i class="fas fa-briefcase"></i> Placement</button>
+      </div>
+
+      <!-- Hidden Demo Credentials Accordion -->
+      <div class="demo-creds-toggle" onclick="toggleDemoDrawer()">
+        <div class="demo-creds-toggle-left">
+          <i class="fas fa-key"></i>
+          <span>Hidden Demo Credentials (1-Click Fill)</span>
+        </div>
+        <i class="fas fa-chevron-down" id="demoToggleIcon" style="font-size:12px;color:#94a3b8"></i>
+      </div>
+
+      <div class="demo-creds-drawer" id="demoCredsDrawer">
+        <div class="demo-card" onclick="autoLoginDemo('student')">
+          <span class="demo-role-badge badge-student">Student</span>
+          <div class="demo-user-id">student@SHARDA.edu</div>
+          <div class="demo-pass-hint">Pass: Student@2026 ⚡</div>
+        </div>
+        <div class="demo-card" onclick="autoLoginDemo('trainer')">
+          <span class="demo-role-badge badge-trainer">Trainer</span>
+          <div class="demo-user-id">trainer@SHARDA.edu</div>
+          <div class="demo-pass-hint">Pass: Trainer@2026 ⚡</div>
+        </div>
+        <div class="demo-card" onclick="autoLoginDemo('admin')">
+          <span class="demo-role-badge badge-admin">Super Admin</span>
+          <div class="demo-user-id">admin@SHARDA.edu</div>
+          <div class="demo-pass-hint">Pass: Admin@2026 ⚡</div>
+        </div>
+        <div class="demo-card" onclick="autoLoginDemo('placement')">
+          <span class="demo-role-badge badge-placement">Placement</span>
+          <div class="demo-user-id">placement@SHARDA.edu</div>
+          <div class="demo-pass-hint">Pass: Placement@2026 ⚡</div>
+        </div>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+        <div class="form-group">
+          <label>Email or Registration ID</label>
+          <div class="input-with-icon">
+            <i class="fas fa-envelope input-icon-prefix"></i>
+            <input type="text" id="loginEmail" class="form-input" placeholder="e.g., student@SHARDA.edu" value="student@SHARDA.edu" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-with-icon">
+            <i class="fas fa-lock input-icon-prefix"></i>
+            <input type="password" id="loginPass" class="form-input" placeholder="Enter your password" value="Student@2026" required />
+            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('loginPass', this)" title="Toggle password visibility">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-options-row">
+          <label class="auth-checkbox-label">
+            <input type="checkbox" checked /> Remember session
+          </label>
+          <a href="javascript:void(0)" class="auth-link" onclick="showToast('Password reset link sent to registered email.', 'info')">Forgot password?</a>
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn-auth-submit">
+          <i class="fas fa-sign-in-alt"></i> Sign In to LMS
+        </button>
+      </form>
+    </div>
+
+    <!-- TAB 2: ENROLLMENT PANE -->
+    <div id="authPaneEnroll" style="display:none">
+      <form id="enrollForm" onsubmit="handleEnrollSubmit(event)">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <div class="input-with-icon">
+              <i class="fas fa-user input-icon-prefix"></i>
+              <input type="text" id="enrollName" class="form-input" placeholder="e.g. Aditya Sharma" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Roll / Reg Number *</label>
+            <div class="input-with-icon">
+              <i class="fas fa-id-badge input-icon-prefix"></i>
+              <input type="text" id="enrollRoll" class="form-input" placeholder="SH26-AI-042" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>College Email ID *</label>
+          <div class="input-with-icon">
+            <i class="fas fa-envelope input-icon-prefix"></i>
+            <input type="email" id="enrollEmail" class="form-input" placeholder="student@SHARDA.edu" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Department</label>
+            <select id="enrollDept" class="form-select">
+              <option value="Artificial Intelligence & Data Science">AI & Data Science (AIDS)</option>
+              <option value="Computer Science & Engineering">Computer Science (CSE)</option>
+              <option value="Information Technology">Information Tech (IT)</option>
+              <option value="Electronics & Communication">Electronics (ECE)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Year / Semester</label>
+            <select id="enrollYear" class="form-select">
+              <option value="3rd Year / Sem VI">3rd Year (Sem VI)</option>
+              <option value="4th Year / Sem VIII">4th Year (Sem VIII)</option>
+              <option value="Postgraduate AI/DS">M.Tech / PG Data Science</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Target Placement Career Track</label>
+          <select id="enrollTrack" class="form-select">
+            <option value="AI / GenAI Solutions Engineer">AI / GenAI Solutions Engineer</option>
+            <option value="Data Scientist & ML Practitioner">Data Scientist & ML Practitioner</option>
+            <option value="Data Engineer & SQL Specialist">Data Engineer & SQL Specialist</option>
+            <option value="Business Intelligence & Power BI Analyst">Business Intelligence & Power BI Analyst</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>GitHub Profile / Portfolio URL</label>
+          <div class="input-with-icon">
+            <i class="fab fa-github input-icon-prefix"></i>
+            <input type="text" id="enrollGithub" class="form-input" placeholder="https://github.com/your-username" />
+          </div>
+        </div>
+
+        <div class="auth-options-row">
+          <label class="auth-checkbox-label">
+            <input type="checkbox" checked required /> I commit to 60 hours of active hands-on training
+          </label>
+        </div>
+
+        <button type="submit" id="enrollSubmitBtn" class="btn-auth-submit" style="background:linear-gradient(135deg,#10b981,#059669)">
+          <i class="fas fa-user-plus"></i> Complete Enrollment &amp; Get Pass
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<!-- BACK TO TOP BUTTON -->
+<button id="backToTopBtn" style="display:none;position:fixed;bottom:24px;right:24px;z-index:99;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.4);font-size:16px;transition:all .3s" title="Back to Top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="auth.js"></script>
+<script src="theme.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

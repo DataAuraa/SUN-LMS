@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Progress &amp; Skill Matrix — SHARDA UNIVERSITY LMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="progress.css" />
+  <link rel="stylesheet" href="theme.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="prog-nav">
+  <div class="prog-nav-inner">
+    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to LMS Portal</a>
+    <div class="pnav-brand">
+      <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+      <span class="brand-name">SHARDA UNIVERSITY LMS</span>
+    </div>
+    <div class="pnav-actions">
+      <a href="quiz.html" class="btn-sm"><i class="fas fa-list-check"></i> Take Daily Quiz</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="prog-hero">
+  <div class="prog-hero-inner">
+    <div class="prog-hero-info">
+      <h1>Student <span>Learning Journey</span> &amp; Progress Tracker</h1>
+      <p>Real-time analytics on curriculum completion, skill acquisition, and placement readiness.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TOP STAT CARDS -->
+<div class="stat-cards-grid">
+  <div class="stat-card">
+    <div class="sc-icon" style="background:rgba(99,102,241,0.15);color:#6366f1"><i class="fas fa-calendar-check"></i></div>
+    <div>
+      <div class="sc-val">2 / 12</div>
+      <div class="sc-lbl">Days Completed</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="sc-icon" style="background:rgba(16,185,129,0.15);color:#10b981"><i class="fas fa-award"></i></div>
+    <div>
+      <div class="sc-val">85%</div>
+      <div class="sc-lbl">Average Quiz Score</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="sc-icon" style="background:rgba(6,182,212,0.15);color:#06b6d4"><i class="fas fa-medal"></i></div>
+    <div>
+      <div class="sc-val">2 / 12</div>
+      <div class="sc-lbl">PO Badges Unlocked</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="sc-icon" style="background:rgba(139,92,246,0.15);color:#8b5cf6"><i class="fas fa-rocket"></i></div>
+    <div>
+      <div class="sc-val" style="color:var(--green)">78%</div>
+      <div class="sc-lbl">Placement Readiness</div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD GRID -->
+<div class="dash-container">
+  <div class="dash-grid">
+    
+    <!-- LEFT: ROADMAP -->
+    <div>
+      <div class="dash-panel">
+        <h2 class="panel-title">
+          <span><i class="fas fa-route"></i> 12-Day Curriculum Roadmap</span>
+        </h2>
+        <div class="roadmap-list" id="roadmapList"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: SKILLS & BADGES -->
+    <div>
+      <!-- READINESS CARD -->
+      <div class="dash-panel">
+        <h2 class="panel-title"><span><i class="fas fa-gauge-high"></i> Readiness Score</span></h2>
+        <div class="readiness-box">
+          <div class="readiness-val">78%</div>
+          <div class="readiness-lbl">Overall Competency Rating</div>
+        </div>
+      </div>
+
+      <!-- SKILL MASTERY BARS -->
+      <div class="dash-panel">
+        <h2 class="panel-title"><span><i class="fas fa-chart-simple"></i> Domain Skill Mastery</span></h2>
+        <div class="skill-bars-list" id="skillBarsList"></div>
+      </div>
+
+      <!-- PO BADGES GRID -->
+      <div class="dash-panel">
+        <h2 class="panel-title"><span><i class="fas fa-shield-halved"></i> Program Outcome Badges</span></h2>
+        <div class="po-badges-grid" id="poBadgesGrid"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer style="border-top:1px solid var(--border);padding:28px 24px;text-align:center;background:var(--bg2)">
+  <div style="max-width:1100px;margin:0 auto">
+    <p style="font-size:13px;color:var(--sub)">&copy; 2026 Sharda University &middot; 60-Hour AI/DS/GenAI Placement Accelerator LMS &middot; All Rights Reserved</p>
+    <p style="margin-top:8px;font-size:12px;color:rgba(148,163,184,0.85)">
+      <i class="fas fa-code" style="color:#6366f1;margin-right:4px"></i> This theme developed and managed by <strong style="color:#e2e8f0">Prof. Anjit Raja R</strong> @ Copyrighted 2026
+    </p>
+  </div>
+</footer>
+
+<script src="theme.js"></script>
+<script src="progress.js"></script>
+</body>
+</html>
