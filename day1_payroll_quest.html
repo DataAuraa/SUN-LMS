@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payroll Quest — Day 1 Python Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root{
+    --ink:#0F1B33;
+    --panel:#16233F;
+    --panel-2:#1D2C4D;
+    --line:#2C3D63;
+    --paper:#F3EFE4;
+    --paper-2:#E7E0CC;
+    --paper-text:#1A2338;
+    --gold:#C79A3A;
+    --gold-bright:#E4BE5C;
+    --teal:#4E9E8F;
+    --rust:#BE5A42;
+    --muted:#8C9AC0;
+    --text:#EDEAE0;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 600px at 15% -10%, #1B2A4D 0%, transparent 60%),
+      radial-gradient(900px 700px at 110% 10%, #1A2A4A 0%, transparent 55%),
+      var(--ink);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    min-height:100vh;
+    padding:28px 16px 60px;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+
+  /* ---- Top ledger bar ---- */
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:16px;flex-wrap:wrap;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 18px;
+    margin-bottom:14px;
+  }
+  .id-badge{display:flex;align-items:center;gap:10px;}
+  .id-chip{
+    width:38px;height:38px;border-radius:8px;
+    background:linear-gradient(155deg,var(--gold-bright),var(--gold));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;font-weight:700;color:#2A1E06;
+    font-size:14px;flex:none;
+  }
+  .id-text .name{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;letter-spacing:.2px;}
+  .id-text .role{font-size:11.5px;color:var(--muted);margin-top:1px;}
+  .ledger{min-width:180px;flex:1;max-width:260px;}
+  .ledger-label{
+    display:flex;justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);
+    margin-bottom:5px;letter-spacing:.3px;
+  }
+  .ledger-track{
+    height:9px;border-radius:5px;background:#0B1428;
+    border:1px solid var(--line);overflow:hidden;
+  }
+  .ledger-fill{
+    height:100%;border-radius:5px;
+    background:linear-gradient(90deg,var(--teal),var(--gold-bright));
+    width:0%;transition:width .5s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ---- Level tabs (folder look) ---- */
+  .tabs{display:flex;gap:4px;margin-bottom:18px;flex-wrap:wrap;}
+  .tab{
+    flex:1;min-width:34px;
+    text-align:center;
+    padding:7px 2px 6px;
+    border-radius:6px 6px 0 0;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;
+    background:var(--panel);
+    color:var(--muted);
+    border:1px solid var(--line);border-bottom:none;
+    position:relative;
+    letter-spacing:.3px;
+  }
+  .tab.done{color:var(--teal);}
+  .tab.active{background:var(--paper);color:var(--paper-text);border-color:var(--gold);}
+  .tab .dot{display:block;font-size:13px;margin-top:2px;}
+
+  /* ---- Card ---- */
+  .card{
+    background:var(--paper);
+    color:var(--paper-text);
+    border-radius:4px 10px 10px 10px;
+    padding:30px 28px 26px;
+    box-shadow:0 18px 40px -14px rgba(0,0,0,.55);
+    animation:rise .38s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;font-weight:600;letter-spacing:1.2px;
+    color:var(--gold);text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;margin-bottom:6px;
+  }
+  .eyebrow .line{flex:1;height:1px;background:var(--paper-2);}
+
+  h1.title{
+    font-family:'IBM Plex Serif',serif;font-weight:600;
+    font-size:26px;margin:0 0 6px;line-height:1.15;
+  }
+  .subtitle{font-size:14.5px;color:#5A5540;margin:0 0 18px;line-height:1.5;}
+
+  .codeblock{
+    background:#1A2338;color:#DCE3F4;
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:1.6;
+    border-radius:8px;padding:16px 18px;
+    overflow-x:auto;white-space:pre;
+    margin:0 0 18px;
+    border:1px solid #2C3D63;
+  }
+  .codeblock .c1{color:#7C8CB0;}
+
+  .qcount{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8A8460;
+    margin-bottom:8px;
+  }
+  .prompt{font-size:16px;font-weight:600;margin:0 0 16px;line-height:1.45;}
+
+  .options{display:flex;flex-direction:column;gap:9px;margin-bottom:6px;}
+  .opt{
+    text-align:left;
+    background:#FFFDF7;
+    border:1.5px solid var(--paper-2);
+    border-radius:8px;
+    padding:12px 14px;
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:14px;color:var(--paper-text);
+    cursor:pointer;
+    display:flex;align-items:center;gap:10px;
+    transition:border-color .15s, transform .1s, background .15s;
+  }
+  .opt:hover:not(:disabled){border-color:var(--gold);transform:translateX(2px);}
+  .opt:disabled{cursor:default;}
+  .opt .k{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;
+    color:#9A8F63;width:18px;flex:none;
+  }
+  .opt.correct{background:#E8F1EA;border-color:var(--teal);}
+  .opt.correct .k{color:var(--teal);}
+  .opt.wrong{background:#F5E6E1;border-color:var(--rust);}
+  .opt.wrong .k{color:var(--rust);}
+  .opt.dim{opacity:.55;}
+
+  .feedback{
+    margin-top:16px;padding:13px 15px;border-radius:8px;
+    font-size:13.5px;line-height:1.55;
+    border-left:3px solid var(--teal);background:#EEF3EC;
+    display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.bad{border-left-color:var(--rust);background:#F6E9E4;}
+  .feedback b{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;}
+
+  .actions{display:flex;justify-content:flex-end;margin-top:22px;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;
+    letter-spacing:.3px;
+    background:var(--ink);color:var(--paper);
+    border:none;border-radius:7px;
+    padding:11px 20px;cursor:pointer;
+    transition:transform .12s, background .15s;
+  }
+  .btn:hover{transform:translateY(-1px);background:#0A1428;}
+  .btn.gold{background:linear-gradient(155deg,var(--gold-bright),var(--gold));color:#2A1E06;}
+  .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+  .btn.ghost{background:transparent;color:#5A5540;border:1.5px solid var(--paper-2);}
+
+  /* ---- Intro / level-intro / level-complete ---- */
+  .center{text-align:center;}
+  .big-icon{font-size:44px;margin-bottom:10px;}
+  .stamp-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 4px;}
+  .stamp{
+    background:#FFFDF7;border:1.5px dashed var(--paper-2);border-radius:10px;
+    padding:10px 14px;font-family:'IBM Plex Mono',monospace;font-size:11px;
+    display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;
+  }
+  .stamp .ic{font-size:20px;}
+  .stamp.locked{opacity:.4;}
+  .stamp.new{border-style:solid;border-color:var(--gold);animation:pop .5s cubic-bezier(.3,1.6,.4,1);}
+  @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+  .badge-earn{
+    width:92px;height:92px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold-bright), var(--gold) 70%);
+    display:flex;align-items:center;justify-content:center;font-size:38px;
+    margin:6px auto 14px;
+    box-shadow:0 10px 24px -8px rgba(199,154,58,.6);
+    animation:pop .55s cubic-bezier(.3,1.6,.4,1);
+  }
+
+  /* ---- Certificate ---- */
+  .cert{
+    border:2px solid var(--gold);
+    border-radius:6px;
+    padding:30px 26px;
+    position:relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(199,154,58,.05) 0 2px, transparent 2px 14px),
+      #FFFDF7;
+  }
+  .cert::before{
+    content:"";position:absolute;inset:8px;border:1px solid var(--paper-2);border-radius:3px;pointer-events:none;
+  }
+  .cert-eyebrow{
+    text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;
+    color:var(--gold);text-transform:uppercase;margin-bottom:4px;
+  }
+  .cert h2{
+    text-align:center;font-family:'IBM Plex Serif',serif;font-size:23px;margin:2px 0 2px;
+  }
+  .cert .sub{text-align:center;font-size:12.5px;color:#8A8460;margin-bottom:18px;}
+  .name-input{
+    display:block;width:100%;text-align:center;
+    font-family:'IBM Plex Serif',serif;font-style:italic;font-size:22px;
+    border:none;border-bottom:2px solid var(--paper-text);
+    background:transparent;padding:6px 0 8px;margin:0 auto 4px;
+    color:var(--paper-text);outline:none;
+  }
+  .name-input::placeholder{color:#B9AE84;font-style:italic;}
+  .cert-line{text-align:center;font-size:13px;color:#5A5540;margin-bottom:20px;}
+  .rank{
+    text-align:center;font-family:'IBM Plex Mono',monospace;font-weight:700;
+    font-size:14.5px;color:var(--teal);letter-spacing:.3px;margin-bottom:16px;
+  }
+  .cert-stats{
+    display:flex;justify-content:center;gap:26px;margin-bottom:18px;flex-wrap:wrap;
+  }
+  .cert-stat{text-align:center;}
+  .cert-stat .n{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:18px;}
+  .cert-stat .l{font-size:10.5px;color:#8A8460;letter-spacing:.4px;text-transform:uppercase;}
+  .badge-strip{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+  .badge-strip span{font-size:22px;}
+  .cert-foot{
+    display:flex;justify-content:space-between;margin-top:22px;font-size:11px;color:#8A8460;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .cert-actions{display:flex;justify-content:center;gap:10px;margin-top:22px;}
+
+  @media print{
+    body *{visibility:hidden;}
+    .cert, .cert *{visibility:visible;}
+    .cert{position:absolute;top:0;left:0;width:100%;box-shadow:none;}
+    .cert-actions{display:none !important;}
+  }
+
+  @media (max-width:480px){
+    .card{padding:22px 18px 20px;}
+    h1.title{font-size:22px;}
+    .tab{font-size:9.5px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card,.badge-earn,.stamp.new{animation:none;}
+    .ledger-fill{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="quest-nav" style="background:var(--panel);border:1px solid var(--line);padding:12px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;border-radius:10px;flex-wrap:wrap;gap:10px;">
+    <a href="index.html" style="color:var(--gold-bright);text-decoration:none;font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:8px;">
+      <i class="fas fa-arrow-left"></i> Back to Portal
+    </a>
+    <a href="index.html" style="color:var(--text);text-decoration:none;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;">
+      <i class="fas fa-graduation-cap" style="color:var(--gold)"></i> SHARDA UNIVERSITY &mdash; Gamified Payroll Quest
+    </a>
+    <a href="quiz.html" style="color:var(--teal);text-decoration:none;font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px;">
+      <i class="fas fa-list-check"></i> Daily Quiz
+    </a>
+  </nav>
+
+  <div class="topbar">
+    <div class="id-badge">
+      <div class="id-chip">RK</div>
+      <div class="id-text">
+        <div class="name" id="empName">EMP1042 · Ravi Kumar</div>
+        <div class="role" id="empRole">Trainee — Level 0 / 9</div>
+      </div>
+    </div>
+    <div class="ledger">
+      <div class="ledger-label"><span>SALARY LEDGER</span><span id="ledgerNum">₹0 / ₹9,000</span></div>
+      <div class="ledger-track"><div class="ledger-fill" id="ledgerFill"></div></div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="card" id="card"></div>
+  <footer style="text-align:center;margin-top:24px;padding:16px 0;font-size:12px;color:var(--muted);border-top:1px solid var(--line);">
+    <i class="fas fa-code"></i> This theme developed and managed by Prof. Anjit Raja R @ Copyrighted 2026
+  </footer>
+</div>
+
+<script>
+const LEVELS = [
+  {
+    tag:"Onboarding", topic:"Syntax &amp; Variables", icon:"🪪",
+    brief:"Every new hire's file starts here. Set up the basic fields correctly before anything downstream can run.",
+    badge:{icon:"🪪", name:"ID Verified"},
+    code:`employee_id = "EMP1042"
+employee_name = "Ravi Kumar"
+department = "Finance"
+days_present = 24
+basic_salary = 42000.0
+overtime_hours = 6
+
+print(employee_name, "-", department)`,
+    questions:[
+      { prompt:"What data type does Python store in employee_id?",
+        options:["str","int","float","bool"], answer:0,
+        explanation:"employee_id is wrapped in quotes, so Python stores it as a string (str)." },
+      { prompt:"What does print(employee_name, \"-\", department) output?",
+        options:["Ravi Kumar - Finance","Ravi Kumar, Finance","\"Ravi Kumar\" - \"Finance\"","Error: department is undefined"], answer:0,
+        explanation:"print() joins every argument with a single space by default: the name, the dash, then the department." }
+    ]
+  },
+  {
+    tag:"Payroll Math", topic:"Data Types &amp; Operators", icon:"🧮",
+    brief:"Before anyone gets paid, the numbers have to check out. Run the overtime and bonus arithmetic.",
+    badge:{icon:"🧮", name:"Payroll Certified"},
+    code:`overtime_hours = 6
+rate_per_hour = 250
+overtime_pay = overtime_hours * rate_per_hour * 1.5
+
+days_present = 24
+is_full_attendance = days_present >= 26
+eligible_for_bonus = is_full_attendance and overtime_hours > 0`,
+    questions:[
+      { prompt:"What value does overtime_pay hold?",
+        options:["2250.0","1500","2250","1000"], answer:0,
+        explanation:"6 * 250 = 1500, then 1500 * 1.5 = 2250.0 — multiplying by a float (1.5) makes the whole result a float." },
+      { prompt:"What value does eligible_for_bonus hold?",
+        options:["False","True","None","Error"], answer:0,
+        explanation:"days_present (24) is less than 26, so is_full_attendance is False. \"and\" short-circuits on a False left side, so eligible_for_bonus is False too." }
+    ]
+  },
+  {
+    tag:"Attendance Review", topic:"Control Flow", icon:"📋",
+    brief:"Every record gets classified with if / elif / else before it moves to the next stage of processing.",
+    badge:{icon:"📋", name:"Attendance Auditor"},
+    code:`def attendance_status(days_present, total_days=26):
+    pct = (days_present / total_days) * 100
+    if pct >= 90:
+        return "Excellent"
+    elif pct >= 75:
+        return "Satisfactory"
+    else:
+        return "Below Threshold"`,
+    questions:[
+      { prompt:"Ravi Kumar was present 24 of 26 days (≈92.3%). What status does he get?",
+        options:["Excellent","Satisfactory","Below Threshold","Error"], answer:0,
+        explanation:"92.3% is ≥ 90, so the first if branch fires: Excellent." },
+      { prompt:"Anita Rao was present 19 of 26 days (≈73.1%). What status does she get?",
+        options:["Excellent","Satisfactory","Below Threshold","Error"], answer:2,
+        explanation:"73.1% is under both 90 and 75, so control falls through to the else branch: Below Threshold." }
+    ]
+  },
+  {
+    tag:"Salary Engine", topic:"Functions", icon:"⚙️",
+    brief:"A reusable function calculates final pay for any employee, using a sensible default rate.",
+    badge:{icon:"⚙️", name:"Salary Engineer"},
+    code:`def calculate_salary(basic, overtime_hrs, rate=250):
+    overtime_pay = overtime_hrs * rate * 1.5
+    total = basic + overtime_pay
+    return round(total, 2)
+
+final_pay = calculate_salary(42000.0, 6)`,
+    questions:[
+      { prompt:"What does final_pay equal?",
+        options:["44250.0","43500.0","42250.0","2250.0"], answer:0,
+        explanation:"overtime_pay = 6 * 250 * 1.5 = 2250.0; total = 42000.0 + 2250.0 = 44250.0." },
+      { prompt:"calculate_salary(42000.0, 6) only passes two arguments. Where does the rate value of 250 come from?",
+        options:["The function's default parameter","Python guesses a typical rate","A global variable named rate","It causes an error"], answer:0,
+        explanation:"rate=250 is a default parameter — it's used automatically whenever the caller doesn't supply a third argument." }
+    ]
+  },
+  {
+    tag:"Records Room", topic:"Collections", icon:"🗂️",
+    brief:"Employee data lives in dictionaries, lists, sets and tuples — each chosen for what it protects or allows.",
+    badge:{icon:"🗂️", name:"Records Custodian"},
+    code:`employee = {
+    "id": "EMP1042",
+    "name": "Ravi Kumar",
+    "days_present": 24,
+    "basic_salary": 42000.0
+}
+departments = ["Finance", "HR", "Sales", "Finance"]
+unique_departments = set(departments)
+salary_range = (35000, 60000)`,
+    questions:[
+      { prompt:"What does employee[\"name\"] evaluate to?",
+        options:["Ravi Kumar","EMP1042","24","42000.0"], answer:0,
+        explanation:"Dictionary lookup by key \"name\" returns its associated value, \"Ravi Kumar\"." },
+      { prompt:"departments lists \"Finance\" twice. What ends up in unique_departments?",
+        options:["{'Finance','HR','Sales'} — each name once","The same list, duplicates included","An error — sets can't be built from a list","{'Finance': 2, 'HR': 1, 'Sales': 1}"], answer:0,
+        explanation:"set() drops duplicate entries automatically, so each department name is kept only once." }
+    ]
+  },
+  {
+    tag:"Risk & Compliance", topic:"Exception Handling", icon:"🛡️",
+    brief:"Bad input shouldn't crash payroll. Wrap the risky calculation and make sure logging still happens.",
+    badge:{icon:"🛡️", name:"Risk Handler"},
+    code:`def safe_calculate(basic, overtime_hrs):
+    try:
+        return calculate_salary(basic, overtime_hrs)
+    except TypeError:
+        print("Invalid salary or hours value")
+        return None
+    finally:
+        print("Salary check completed")
+
+result_bad = safe_calculate("not_a_number", 6)`,
+    questions:[
+      { prompt:"What does result_bad equal after this call?",
+        options:["None","\"not_a_number\"","44250.0","It raises an unhandled error"], answer:0,
+        explanation:"Adding a string to a float inside calculate_salary raises a TypeError, which is caught — the except block returns None." },
+      { prompt:"Which line always runs, whether or not an exception occurs?",
+        options:["The finally block's print statement","Only the try block","Only the except block","Neither — one is always skipped"], answer:0,
+        explanation:"finally always executes, success or failure, which is why it's the right place for cleanup or logging." }
+    ]
+  },
+  {
+    tag:"Report Filing", topic:"File Handling", icon:"📁",
+    brief:"The finished statuses get written to a report on disk, using a context manager to handle the file safely.",
+    badge:{icon:"📁", name:"Filing Officer"},
+    code:`records = [
+    {"name": "Ravi Kumar", "status": "Excellent"},
+    {"name": "Anita Rao", "status": "Below Threshold"},
+]
+
+with open("summary_report.txt", "w") as report:
+    for emp in records:
+        report.write(f"{emp['name']}: {emp['status']}\\n")`,
+    questions:[
+      { prompt:"What line does summary_report.txt contain for Ravi Kumar?",
+        options:["Ravi Kumar: Excellent","Excellent: Ravi Kumar","Ravi Kumar - Excellent","Ravi Kumar"], answer:0,
+        explanation:"The f-string writes the name, a colon and space, then the status: \"Ravi Kumar: Excellent\"." },
+      { prompt:"Why use \"with open(...) as report\" instead of open() on its own?",
+        options:["The file closes automatically when the block ends, even after an error","It makes the file read-only","It's required to write more than one line","It auto-formats the text as JSON"], answer:0,
+        explanation:"The context manager guarantees the file handle closes as soon as the block exits, which prevents resource leaks." }
+    ]
+  },
+  {
+    tag:"System Build", topic:"Case Study — Part 1 &amp; 2", icon:"🏗️",
+    brief:"Everything so far combines into one working program: a full payroll run across the employee list.",
+    badge:{icon:"🏗️", name:"System Builder"},
+    code:`employee_records = [
+    {"id":"EMP1001","name":"Ravi Kumar","basic_salary":42000,"overtime_hours":6,"days_present":24},
+    {"id":"EMP1002","name":"Anita Rao","basic_salary":38000,"overtime_hours":2,"days_present":19},
+]
+
+def calculate_attendance_pct(days_present, total_days=26):
+    return round((days_present / total_days) * 100, 2)
+
+def calculate_overtime_pay(overtime_hours, rate=250):
+    return overtime_hours * rate * 1.5`,
+    questions:[
+      { prompt:"calculate_attendance_pct(19) is ≈73.08%. Anyone under 75% is marked \"Below Threshold\" in the report. What status does Anita Rao get?",
+        options:["Below Threshold","OK","Excellent","Error"], answer:0,
+        explanation:"73.08% is under the 75% cutoff, so her status is \"Below Threshold\"." },
+      { prompt:"What is Ravi Kumar's total_salary (basic_salary + overtime pay)?",
+        options:["44250.0","42000","2250.0","48000.0"], answer:0,
+        explanation:"overtime pay = 6 * 250 * 1.5 = 2250.0; total_salary = 42000 + 2250.0 = 44250.0." }
+    ]
+  },
+  {
+    tag:"Promotion Exam", topic:"Final Assessment", icon:"🏆",
+    brief:"One last pass across the full dataset, in a single loop — find the top two earners without sorting.",
+    badge:{icon:"🏆", name:"Chief Auditor"},
+    code:`salaries = [42000, 38000]
+
+highest = second = float("-inf")
+for s in salaries:
+    if s > highest:
+        highest, second = s, highest
+    elif highest > s > second:
+        second = s`,
+    questions:[
+      { prompt:"What does highest equal after the loop finishes?",
+        options:["42000","38000","float('-inf')","80000"], answer:0,
+        explanation:"42000 is processed first and beats -inf, so highest becomes 42000 immediately and nothing later beats it." },
+      { prompt:"What does second equal after the loop finishes?",
+        options:["38000","42000","float('-inf')","4000"], answer:0,
+        explanation:"When 42000 becomes the new highest, the old highest (-inf) is pushed into second. Then 38000 doesn't beat highest but does beat second, so second updates to 38000." }
+    ]
+  }
+];
+
+const POINTS_PER_Q = 500;
+const TOTAL_Q = LEVELS.reduce((n,l)=>n+l.questions.length,0);
+const MAX_SCORE = TOTAL_Q * POINTS_PER_Q;
+
+let state = {
+  screen:'intro',
+  levelIndex:0,
+  qIndex:0,
+  score:0,
+  correctCount:0,
+  selected:null,
+  answered:false,
+  badges:[]
+};
+
+function escAmp(s){ return s.replace(/&amp;/g,'&'); }
+
+function updateChrome(){
+  document.getElementById('ledgerNum').textContent =
+    '₹' + state.score.toLocaleString('en-IN') + ' / ₹' + MAX_SCORE.toLocaleString('en-IN');
+  document.getElementById('ledgerFill').style.width = Math.min(100, (state.score/MAX_SCORE)*100) + '%';
+
+  const completedLevels = state.badges.length;
+  document.getElementById('empRole').textContent =
+    state.screen==='certificate'
+      ? 'Assessment Complete — 9 / 9'
+      : `Trainee — Level ${Math.min(completedLevels+1,9)} / 9`;
+
+  const tabsEl = document.getElementById('tabs');
+  tabsEl.innerHTML = LEVELS.map((lv,i)=>{
+    let cls='tab';
+    let dot='🔒';
+    if(i < state.levelIndex || (i===state.levelIndex && state.screen==='certificate')){cls+=' done';dot='✓';}
+    else if(i===state.levelIndex && state.screen!=='intro'){cls+=' active';dot=String(i+1);}
+    else if(i===state.levelIndex && state.screen==='intro'){cls+=' active';dot=String(i+1);}
+    else if(i<state.levelIndex){cls+=' done';dot='✓';}
+    return `<div class="${cls}">L${i+1}<span class="dot">${dot}</span></div>`;
+  }).join('');
+}
+
+function render(){
+  const card = document.getElementById('card');
+  if(state.screen==='intro') card.innerHTML = renderIntro();
+  else if(state.screen==='level-intro') card.innerHTML = renderLevelIntro();
+  else if(state.screen==='question') card.innerHTML = renderQuestion();
+  else if(state.screen==='level-complete') card.innerHTML = renderLevelComplete();
+  else if(state.screen==='certificate') card.innerHTML = renderCertificate();
+  updateChrome();
+  if(state.screen==='certificate'){
+    const inp = document.getElementById('certName');
+    if(inp) inp.addEventListener('input', e=>{
+      document.getElementById('certNameDisplay').textContent = e.target.value.trim() || 'Ravi Kumar';
+    });
+  }
+}
+
+function renderIntro(){
+  return `
+    <div class="eyebrow"><span>PERSONNEL FILE · NEW ASSIGNMENT</span><span class="line"></span></div>
+    <h1 class="title">Payroll Quest</h1>
+    <p class="subtitle">You've just joined the payroll team at Kumar &amp; Associates. Nine stations stand between you and full clearance — each one built from a real piece of the Day 1 Python session, in the order you learned it. Answer correctly to earn salary points, and collect a badge at every station.</p>
+    <div class="stamp-row">
+      ${LEVELS.map((lv,i)=>`<div class="stamp locked"><span class="ic">${lv.icon}</span>${lv.tag}</div>`).join('')}
+    </div>
+    <div class="actions"><button class="btn gold" onclick="beginLevel()">Clock In &amp; Start →</button></div>
+  `;
+}
+
+function renderLevelIntro(){
+  const lv = LEVELS[state.levelIndex];
+  return `
+    <div class="eyebrow"><span>STATION ${state.levelIndex+1} OF 9</span><span class="line"></span></div>
+    <div class="center">
+      <div class="big-icon">${lv.icon}</div>
+      <h1 class="title" style="margin-bottom:2px">${escAmp(lv.topic)}</h1>
+      <div class="qcount" style="margin-bottom:14px">${lv.tag.toUpperCase()}</div>
+    </div>
+    <p class="subtitle" style="text-align:center">${lv.brief}</p>
+    <div class="codeblock">${lv.code}</div>
+    <div class="actions" style="justify-content:center">
+      <button class="btn gold" onclick="startQuestions()">Review the Code &amp; Begin →</button>
+    </div>
+  `;
+}
+
+function renderQuestion(){
+  const lv = LEVELS[state.levelIndex];
+  const q = lv.questions[state.qIndex];
+  const letters = ['A','B','C','D'];
+  const optsHtml = q.options.map((opt,i)=>{
+    let cls='opt';
+    if(state.answered){
+      if(i===q.answer) cls+=' correct';
+      else if(i===state.selected) cls+=' wrong';
+      else cls+=' dim';
+    }
+    return `<button class="${cls}" ${state.answered?'disabled':''} onclick="selectOption(${i})">
+      <span class="k">${letters[i]}</span><span>${opt}</span>
+    </button>`;
+  }).join('');
+
+  const isLastQ = state.qIndex === lv.questions.length-1;
+  const isLastLevel = state.levelIndex === LEVELS.length-1;
+
+  return `
+    <div class="eyebrow"><span>${lv.tag.toUpperCase()} · ${escAmp(lv.topic)}</span><span class="line"></span></div>
+    <div class="qcount">QUESTION ${state.qIndex+1} OF ${lv.questions.length}</div>
+    <div class="codeblock">${lv.code}</div>
+    <p class="prompt">${q.prompt}</p>
+    <div class="options">${optsHtml}</div>
+    <div class="feedback ${state.answered ? (state.selected===q.answer?'show':'show bad') : ''}">
+      <b>${state.answered ? (state.selected===q.answer ? 'Correct — +₹500':'Not quite') : ''}</b>
+      ${state.answered ? q.explanation : ''}
+    </div>
+    <div class="actions">
+      <button class="btn" ${state.answered?'':'disabled'} onclick="nextQuestion()">
+        ${isLastQ ? (isLastLevel ? 'Finish Assessment →' : 'Complete Station →') : 'Next Question →'}
+      </button>
+    </div>
+  `;
+}
+
+function renderLevelComplete(){
+  const lv = LEVELS[state.levelIndex];
+  return `
+    <div class="eyebrow"><span>STATION CLEARED</span><span class="line"></span></div>
+    <div class="center">
+      <div class="badge-earn">${lv.badge.icon}</div>
+      <h1 class="title">${lv.badge.name}</h1>
+      <p class="subtitle">${escAmp(lv.topic)} — cleared. Badge added to your file.</p>
+      <div class="stamp-row">
+        ${state.badges.map((b,i)=>`<div class="stamp ${i===state.badges.length-1?'new':''}"><span class="ic">${b.icon}</span>${b.name}</div>`).join('')}
+      </div>
+      <div class="actions" style="justify-content:center">
+        <button class="btn gold" onclick="advanceLevel()">
+          ${state.levelIndex+1 < LEVELS.length ? 'Next Station →' : 'View Certificate →'}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderCertificate(){
+  const pct = state.score / MAX_SCORE;
+  let rank, rankColor;
+  if(pct >= 0.9){ rank = '★ Star Performer — Fast-Tracked for Promotion'; }
+  else if(pct >= 0.7){ rank = '✓ Solid Performer — Confirmed for Full Role'; }
+  else { rank = 'Provisional Clearance — Retake Recommended'; }
+
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric'});
+
+  return `
+    <div class="cert">
+      <div class="cert-eyebrow">Kumar &amp; Associates · Payroll Division</div>
+      <h2>Certificate of Completion</h2>
+      <div class="sub">Python Programming Foundations — Day 1</div>
+      <div class="cert-line">This certifies that</div>
+      <input id="certName" class="name-input" placeholder="Type your name" maxlength="40">
+      <div class="cert-line" id="certNameHolder" style="display:none"></div>
+      <div class="cert-line">has completed all 9 stations of Payroll Quest with a final score of</div>
+      <div class="rank">${state.score.toLocaleString('en-IN')} / ${MAX_SCORE.toLocaleString('en-IN')} salary points</div>
+      <div class="rank" style="color:var(--gold)">${rank}</div>
+      <div class="cert-stats">
+        <div class="cert-stat"><div class="n">${state.correctCount}/${TOTAL_Q}</div><div class="l">Correct</div></div>
+        <div class="cert-stat"><div class="n">${state.badges.length}/9</div><div class="l">Badges</div></div>
+        <div class="cert-stat"><div class="n">${Math.round(pct*100)}%</div><div class="l">Accuracy</div></div>
+      </div>
+      <div class="badge-strip">${state.badges.map(b=>`<span title="${b.name}">${b.icon}</span>`).join('')}</div>
+      <div class="cert-foot">
+        <span>Issued ${dateStr}</span>
+        <span>Ref: EMP1042 / PQ-D1</span>
+      </div>
+    </div>
+    <div class="cert-actions">
+      <button class="btn ghost" onclick="restart()">↺ Retake Quest</button>
+      <button class="btn gold" onclick="window.print()">🖨 Print Certificate</button>
+    </div>
+  `;
+}
+
+function beginLevel(){
+  state.screen='level-intro';
+  render();
+}
+function startQuestions(){
+  state.screen='question';
+  state.qIndex=0;
+  state.answered=false;
+  state.selected=null;
+  render();
+}
+function selectOption(i){
+  if(state.answered) return;
+  const lv = LEVELS[state.levelIndex];
+  const q = lv.questions[state.qIndex];
+  state.selected = i;
+  state.answered = true;
+  if(i===q.answer){
+    state.score += POINTS_PER_Q;
+    state.correctCount += 1;
+  }
+  render();
+}
+function nextQuestion(){
+  const lv = LEVELS[state.levelIndex];
+  if(state.qIndex < lv.questions.length-1){
+    state.qIndex += 1;
+    state.answered = false;
+    state.selected = null;
+    render();
+  } else {
+    state.badges.push(lv.badge);
+    state.screen='level-complete';
+    render();
+  }
+}
+function advanceLevel(){
+  if(state.levelIndex < LEVELS.length-1){
+    state.levelIndex += 1;
+    state.screen='level-intro';
+    render();
+  } else {
+    state.screen='certificate';
+    render();
+  }
+}
+function restart(){
+  state = {screen:'intro', levelIndex:0, qIndex:0, score:0, correctCount:0, selected:null, answered:false, badges:[]};
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
